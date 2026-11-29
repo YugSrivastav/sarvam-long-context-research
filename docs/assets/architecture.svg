@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 520" width="1060" height="520" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">Sarvam-1 Research Software Architecture</title>
+  <desc id="arch-desc">Module relationships across corpus auditing, prompt generation, single-runner CPU inference, answer extraction, and statistical analysis.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <style>
+      .title { font: 700 16px ui-sans-serif, -apple-system, Segoe UI, Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .sub { font: 400 12px ui-sans-serif, -apple-system, Segoe UI, Helvetica, Arial, sans-serif; fill: #475569; }
+      .layer-hdr { font: 700 11px ui-sans-serif, -apple-system, Segoe UI, Helvetica, Arial, sans-serif; fill: #475569; letter-spacing: 0.6px; }
+      .box-title { font: 700 12px ui-sans-serif, -apple-system, Segoe UI, Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .box-path { font: 600 9.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #1e40af; }
+      .box-body { font: 400 10.5px ui-sans-serif, -apple-system, Segoe UI, Helvetica, Arial, sans-serif; fill: #334155; }
+      .edge { stroke: #475569; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+      .dashed-edge { stroke: #64748b; stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1060" height="520" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="28" y="34" class="title">Software Modules &amp; Data Flow</text>
+  <text x="28" y="54" class="sub">Python 3.12 research pipeline under src/ interfacing with GGUF Sarvam-1 via llama.cpp (CPU)</text>
+
+  <!-- Column Headers -->
+  <text x="28" y="84" class="layer-hdr">1. AUDITS &amp; TEMPLATES</text>
+  <text x="284" y="84" class="layer-hdr">2. PROMPT ASSEMBLY</text>
+  <text x="544" y="84" class="layer-hdr">3. CPU INFERENCE</text>
+  <text x="804" y="84" class="layer-hdr">4. EXTRACTION &amp; STATS</text>
+
+  <!-- Column 1 (x=28, w=228) -->
+  <rect x="28" y="96" width="228" height="92" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="40" y="117" class="box-title">Corpus &amp; Capacity Audits</text>
+  <text x="40" y="134" class="box-path">src/audit_*.py</text>
+  <text x="40" y="152" class="box-body">Leakage checks, Dakshina filter,</text>
+  <text x="40" y="167" class="box-body">common 210-group pool, G=30 design</text>
+
+  <rect x="28" y="206" width="228" height="92" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="40" y="227" class="box-title">Localized Prompt Specs</text>
+  <text x="40" y="244" class="box-path">src/variant_b_10lang.py</text>
+  <text x="40" y="262" class="box-body">Frozen bn/hi/ta templates + 7 Indic</text>
+  <text x="40" y="277" class="box-body">Variant B formal headers/footers</text>
+
+  <rect x="28" y="316" width="228" height="84" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="40" y="337" class="box-title">Tokenizer Mirror Helper</text>
+  <text x="40" y="354" class="box-path">src/generate_long_context_datasets.py</text>
+  <text x="40" y="372" class="box-body">HF-to-GGUF proxy_encode and</text>
+  <text x="40" y="387" class="box-body">sentence-boundary text packing</text>
+
+  <!-- Column 2 (x=284, w=232) -->
+  <rect x="284" y="96" width="232" height="130" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="296" y="117" class="box-title">Prompt Builders</text>
+  <text x="296" y="135" class="box-path">src/build_ablation_prompts_v3.py</text>
+  <text x="296" y="151" class="box-path">src/build_validation_prompts_v3.py</text>
+  <text x="296" y="167" class="box-path">src/build_final_test_6300.py</text>
+  <text x="296" y="187" class="box-body">Deterministic distractor order, 64-tok</text>
+  <text x="296" y="202" class="box-body">reserve, Native/YaRN byte parity</text>
+
+  <rect x="284" y="250" width="232" height="150" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="296" y="271" class="box-title">Pre-Inference Validators</text>
+  <text x="296" y="289" class="box-path">src/validate_long_context_dataset.py</text>
+  <text x="296" y="305" class="box-path">src/verify_ablation_preflight_v3.py</text>
+  <text x="296" y="321" class="box-path">src/validate_final_test_6300.py</text>
+  <text x="296" y="341" class="box-body">Live llama-tokenize.exe verification,</text>
+  <text x="296" y="356" class="box-body">BOS=1 guard, offset check, and</text>
+  <text x="296" y="371" class="box-body">SHA-256 frozen manifests</text>
+
+  <!-- Column 3 (x=544, w=232) -->
+  <rect x="544" y="96" width="232" height="130" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="556" y="117" class="box-title">Inference Runners</text>
+  <text x="556" y="135" class="box-path">src/run_sarvam_inference.py</text>
+  <text x="556" y="151" class="box-path">src/run_ablation_v3_inference.py</text>
+  <text x="556" y="167" class="box-path">src/run_final_test_6300.py</text>
+  <text x="556" y="187" class="box-body">Single-runner fcntl + tasklist lock,</text>
+  <text x="556" y="202" class="box-body">byte-offset streaming, fsync logs</text>
+
+  <rect x="544" y="250" width="232" height="72" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="556" y="271" class="box-title">llama.cpp Runtime (External)</text>
+  <text x="556" y="288" class="box-path">llama-completion.exe (-ngl 0)</text>
+  <text x="556" y="306" class="box-body">sarvam-1-Q4_K_M.gguf (Native / YaRN)</text>
+
+  <rect x="544" y="338" width="232" height="62" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="556" y="358" class="box-title">Completion Verifiers</text>
+  <text x="556" y="375" class="box-path">src/validate_*_completion.py</text>
+  <text x="556" y="391" class="box-body">Checks n_ctx, freq_scale, hashes</text>
+
+  <!-- Column 4 (x=804, w=228) -->
+  <rect x="804" y="96" width="228" height="92" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="816" y="117" class="box-title">Answer Extraction</text>
+  <text x="816" y="134" class="box-path">src/answer_extraction_v2.py</text>
+  <text x="816" y="150" class="box-path">src/answer_extraction_v3_multilingual.py</text>
+  <text x="816" y="168" class="box-body">Boundary truncation, loop rejection</text>
+
+  <rect x="804" y="206" width="228" height="92" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="816" y="227" class="box-title">EM, F1 &amp; Compliance</text>
+  <text x="816" y="244" class="box-path">src/scoring_metrics.py</text>
+  <text x="816" y="260" class="box-path">src/language_compliance_v2/v3*.py</text>
+  <text x="816" y="278" class="box-body">NFC + P* strip, entity allowlists</text>
+
+  <rect x="804" y="316" width="228" height="84" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="816" y="337" class="box-title">Clustered Analysis &amp; Tests</text>
+  <text x="816" y="354" class="box-path">src/analyze_*.py</text>
+  <text x="816" y="370" class="box-path">src/test_*.py</text>
+  <text x="816" y="387" class="box-body">10,000-rep bootstrap CIs, CSV/MD</text>
+
+  <!-- Arrows -->
+  <line x1="256" y1="142" x2="284" y2="142" class="edge"/>
+  <path d="M 256 252 L 270 252 L 270 175 L 284 175" class="edge"/>
+  <path d="M 256 358 L 274 358 L 274 205 L 284 205" class="edge"/>
+  <line x1="400" y1="226" x2="400" y2="250" class="edge"/>
+  <line x1="516" y1="158" x2="544" y2="158" class="edge"/>
+  <path d="M 516 325 L 530 325 L 530 195 L 544 195" class="edge"/>
+  <line x1="660" y1="226" x2="660" y2="250" class="edge"/>
+  <line x1="660" y1="322" x2="660" y2="338" class="edge"/>
+  <line x1="776" y1="150" x2="804" y2="142" class="edge"/>
+  <line x1="918" y1="188" x2="918" y2="206" class="edge"/>
+  <line x1="918" y1="298" x2="918" y2="316" class="edge"/>
+  <path d="M 776 369 L 790 369 L 790 358 L 804 358" class="dashed-edge"/>
+
+  <!-- Artifact Strip at Bottom -->
+  <rect x="28" y="422" width="1004" height="66" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="42" y="446" class="box-title">Frozen &amp; Generated Artifacts (Excluded from Git where large or machine-specific)</text>
+  <text x="42" y="466" class="box-body">metadata/*.csv,*.md (audits)  |  data/generated/** (prompts, manifests)  |  results/inference/** (raw_generations.jsonl, configs)  |  results/analysis/** (summary CSVs, reports)</text>
+</svg>

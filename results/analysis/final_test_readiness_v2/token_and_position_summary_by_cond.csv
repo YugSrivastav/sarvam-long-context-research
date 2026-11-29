@@ -1,0 +1,8 @@
+condition,seq_len,rope_config,runs,prompt_tok_min,prompt_tok_mean,prompt_tok_max,headroom_min,headroom_mean,headroom_max,distractors_min,distractors_mean,distractors_max,pos10_actual_mean,pos50_actual_mean,pos90_actual_mean,pos_abs_dev_mean,pos_abs_dev_max,trimmed_rate_pct
+12288_native,12288,native,900,12086,12217.27,12224,0,6.73,138,36,46.77,60,10.04,49.91,89.78,0.64,3.71,81.33
+12288_yarn_scale2,12288,yarn_scale2,900,12086,12217.27,12224,0,6.73,138,36,46.77,60,10.04,49.91,89.78,0.64,3.71,81.33
+16384_native,16384,native,900,16254,16312.94,16320,0,7.06,66,51,62.71,81,9.91,49.96,89.85,0.47,2.37,77.67
+16384_yarn_scale2,16384,yarn_scale2,900,16254,16312.94,16320,0,7.06,66,51,62.71,81,9.91,49.96,89.85,0.47,2.37,77.67
+4096_native,4096,native,900,3982,4023.49,4032,0,8.51,50,10,15.0,21,10.21,50.15,88.76,2.11,12.39,80.33
+8192_native,8192,native,900,8068,8120.35,8128,0,7.65,60,23,30.51,41,10.08,49.94,89.93,0.95,5.16,77.33
+8192_yarn_scale2,8192,yarn_scale2,900,8068,8120.35,8128,0,7.65,60,23,30.51,41,10.08,49.94,89.93,0.95,5.16,77.33

@@ -1,0 +1,118 @@
+{
+  "schema_version": "sarvam1_ablation_v2_hashes",
+  "model": {
+    "hf_repo": "bartowski/sarvam-1-GGUF",
+    "filename": "sarvam-1-Q4_K_M.gguf",
+    "gguf_sha256": "608cf36dc3f79d608a6d4f7c41c81e663bd919c44ac2d61af4029a0c2322c937",
+    "size_bytes": 1547736928
+  },
+  "inference_config_v2_internal_sha256": "81731acfdd41953003d8254aa5b1530351c245cd226aad4ed0fb5064109a2652",
+  "ablation_design": {
+    "languages": [
+      "bn",
+      "hi",
+      "ta"
+    ],
+    "pilot_question_ids_count": 10,
+    "conditions": [
+      "4096_native",
+      "8192_native",
+      "16384_yarn_scale2"
+    ],
+    "variants": [
+      "A",
+      "B",
+      "C"
+    ],
+    "requested_evidence_position_pct": 50,
+    "distractor_source": "track_b_dakshina_train",
+    "total_planned_runs": 270,
+    "generation_reserve_tokens": 64,
+    "temperature": 0.0,
+    "blind_review_seed": 20261127
+  },
+  "frozen_baselines_and_scripts": {
+    "results/inference/frozen_inference_config_v2.json": {
+      "sha256": "e964ea1497b6360fc531297c6b27f74abe4ccd2b22f91f9c286f55a708605494",
+      "bytes": 4732
+    },
+    "results/inference/answer_extraction_protocol_v1.md": {
+      "sha256": "8edbff1e3a5dbc02fb9c60296f4595b7f7892f10afc218a87bc1362d70ad4633",
+      "bytes": 5051
+    },
+    "results/inference/pilot_900/raw_generations.jsonl": {
+      "sha256": "77b74a9536bfd3d3402b2f39b1634d4ff4b6e424289aa37323ddb56fa17820ff",
+      "bytes": 3461695
+    },
+    "src/answer_extraction.py": {
+      "sha256": "4fba7b51b0e15c2c522923e46ccf52514fd1e39608fecb06976e5f21539bda7c",
+      "bytes": 3891
+    },
+    "src/answer_extraction_v2.py": {
+      "sha256": "46ea1a5d13af9c504ee6dd5626df698a2743d330422c302c5118c947e595e5ba",
+      "bytes": 7987
+    },
+    "src/test_answer_extraction_v2.py": {
+      "sha256": "6d85e6910080c30cf3c4f9d65552c9193b567e27560888aaee0231430cb37dff",
+      "bytes": 6902
+    },
+    "src/score_extraction_v2_sensitivity.py": {
+      "sha256": "5f186074b22e1b42b6cded85e8d9ae924e076acfc6cb1cb8b0a9c4af59f1627b",
+      "bytes": 5121
+    },
+    "src/build_ablation_prompts_v2.py": {
+      "sha256": "e828f9b5daa1fea8c035ffb6b7415456614156ef743e5df6f31c9bca7200a2f1",
+      "bytes": 25321
+    },
+    "metadata/pilot_10_questions_design.csv": {
+      "sha256": "ba1a15bc731ca377c4c8008836dc08984c233d04a6f50c6e81e0eafe3ac4ef51",
+      "bytes": 2483
+    },
+    "results/analysis/prompt_diagnostic_audit/dev_vs_validation_passage_groups.csv": {
+      "sha256": "8b006642eed2ad72b63c3ed25f8f3b54654f225e65c5f404be6e51975129170b",
+      "bytes": 4427
+    }
+  },
+  "ablation_v2_deliverables": {
+    "results/ablation_v2/ablation_270_manifest.csv": {
+      "sha256": "01025baa97efa851f6b5dd038f05a83f4bb772da67f16358c83decac6f41e237",
+      "bytes": 421622
+    },
+    "results/ablation_v2/ablation_validation_report.md": {
+      "sha256": "aaf0b0fde0e376bbd9073a213073f37a0682ed9cb206c06b5fbfd6403dc03d74",
+      "bytes": 10669
+    },
+    "results/ablation_v2/english_blinded_manual_review_187.csv": {
+      "sha256": "ecf2126738d761bde6c65a3ce31acc29f8637ed90b7f8a194cf61fd31cf913af",
+      "bytes": 505367
+    },
+    "results/ablation_v2/english_blinded_manual_review_key.csv": {
+      "sha256": "7ef52a20e370785d20ceee2a04b49a1e5fb2f80d0cf7d68563fe637bf7b259b3",
+      "bytes": 32720
+    },
+    "results/ablation_v2/extraction_protocol_v2.md": {
+      "sha256": "7c672a882fa770b31a136f3440d2c8935a36ab1be6838f442f940c068166101e",
+      "bytes": 5039
+    },
+    "results/ablation_v2/extraction_v2_sensitivity_900.csv": {
+      "sha256": "03a423ec90791634a79febcb0d9b3a94b8a9c929c789962269258970281c1bfd",
+      "bytes": 605003
+    },
+    "results/ablation_v2/extraction_v2_sensitivity_summary.json": {
+      "sha256": "d8ed59b20d551f47fbd9cb37bf86d25408447f1655628bc2def50d7008b1ea0e",
+      "bytes": 3674
+    },
+    "results/ablation_v2/prompt_translation_review.md": {
+      "sha256": "b264e2e576e2297bfaeea3d6881791678c98b38cf1db0b3aa9dc49f3ceec5b78",
+      "bytes": 9975
+    },
+    "results/ablation_v2/prompt_variants_v2.jsonl": {
+      "sha256": "9bb909065744942102d488a86e06e6393864f9225db0acbbecefc054d35cbfe8",
+      "bytes": 23304923
+    },
+    "results/ablation_v2/token_budget_comparison.csv": {
+      "sha256": "0d1379225318ed8cedebdbf4a12609a5d52bab7c7bcff3fc5619bbbbe3ac2db4",
+      "bytes": 21226
+    }
+  }
+}

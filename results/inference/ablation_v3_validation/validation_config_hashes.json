@@ -1,0 +1,41 @@
+{
+  "schema_version": "sarvam1_ablation_v3_validation_hashes",
+  "selected_variant": "B",
+  "source_variant_spec": "results/ablation_v3/prompt_variants_v3.jsonl (Variant B verbatim)",
+  "execution_order_seed": 20261128,
+  "model": {
+    "hf_repo": "bartowski/sarvam-1-GGUF",
+    "filename": "sarvam-1-Q4_K_M.gguf",
+    "gguf_sha256": "608cf36dc3f79d608a6d4f7c41c81e663bd919c44ac2d61af4029a0c2322c937",
+    "size_bytes": 1547736928
+  },
+  "inference_config_v2_internal_sha256": "81731acfdd41953003d8254aa5b1530351c245cd226aad4ed0fb5064109a2652",
+  "validation_summary": {
+    "reserved_passage_groups": 8,
+    "total_common_qids_across_8_groups": 47,
+    "total_dev_items_in_8_groups": 141,
+    "eligible_examples_total": 86,
+    "eligible_by_language": {
+      "bn": 26,
+      "hi": 36,
+      "ta": 24
+    },
+    "all3_paired_qids": 13,
+    "ambiguous_short_answers_retained": 8,
+    "total_planned_runs": 258
+  },
+  "files": {
+    "results/inference/ablation_v3_validation/validation_prompts_258.jsonl": {
+      "sha256": "510d863a5bc86c784ddd9e70d1ddb5e7e035dca926cc088c9674dbd7710a831a",
+      "bytes": 22284402
+    },
+    "results/inference/ablation_v3_validation/validation_258_manifest.csv": {
+      "sha256": "6c404b0295679dbfd56a8c8539e2ac2a6c7b6c115ab08f1afc87589e3a8471c5",
+      "bytes": 404825
+    },
+    "results/inference/ablation_v3_validation/validation_eligibility_audit.csv": {
+      "sha256": "1e0c5f6ca6af54c368739e9096099d1983785210a3221f2618ca7114af804f2b",
+      "bytes": 23190
+    }
+  }
+}

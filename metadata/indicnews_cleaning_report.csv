@@ -1,0 +1,4 @@
+language,source_rows,empty_text_rows,empty_label_rows,unique_documents,duplicates_removed,label_conflict_documents,average_tokens,median_tokens,p90_tokens,max_tokens,average_script_ratio,output
+Bengali,2996,0,0,2996,0,0,682.03,539.0,1315,3982,0.9597,data/clean/indicnews/bn.jsonl
+Hindi,3835,0,0,3642,193,7,767.47,623.0,1387,4229,0.9336,data/clean/indicnews/hi.jsonl
+Tamil,3129,15,0,2968,146,14,525.81,439.0,913,3956,0.9877,data/clean/indicnews/ta.jsonl

@@ -1,0 +1,7 @@
+sampling_frame,passage_groups_G,matched_10lang_questions,total_lang_question_instances,runs_per_context_condition_3pos,groups_with_10of10_exact_substr,pct_groups_10of10,total_exact_substr_lang_q_pairs,pct_exact_substr_pairs,mean_ctx_tokens,paired_mde_80pwr_sd015,paired_mde_80pwr_sd020,mean_ci95_halfwidth_sd015
+stratified_all_240_max_align_qid,20,20,200,600,7,35.0,174,87.0,236.3,0.0989,0.1319,0.0701
+stratified_all_240_max_align_qid,30,30,300,900,11,36.7,255,85.0,228.5,0.0791,0.1055,0.0572
+stratified_all_240_max_align_qid,40,40,400,1200,15,37.5,341,85.2,241.6,0.0681,0.0908,0.0496
+stratified_107_all10_exact_substr,20,20,200,600,20,100.0,200,100.0,244.2,0.0989,0.1319,0.0701
+stratified_107_all10_exact_substr,30,30,300,900,30,100.0,300,100.0,260.7,0.0791,0.1055,0.0572
+stratified_107_all10_exact_substr,40,40,400,1200,40,100.0,400,100.0,252.9,0.0681,0.0908,0.0496

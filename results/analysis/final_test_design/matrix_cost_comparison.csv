@@ -1,0 +1,19 @@
+matrix,n_conditions,conditions,sample_groups_G,runs_per_condition,total_runs,mean_sec_per_run,expected_cpu_hours,continuous_24_7_days,realistic_days_plus15pct,p95_upper_days,peak_ram_mib,peak_kv_mib,paired_native_vs_yarn_at_16k,paired_native_vs_yarn_at_8k,measures_12k_curve
+Matrix_A_Native_Only,4,4096_native; 8192_native; 12288_native; 16384_native,20,600,2400,186.36,124.24,5.18,5.95,5.73,3407,1792,False,False,True
+Matrix_A_Native_Only,4,4096_native; 8192_native; 12288_native; 16384_native,30,900,3600,186.36,186.36,7.76,8.93,8.59,3407,1792,False,False,True
+Matrix_A_Native_Only,4,4096_native; 8192_native; 12288_native; 16384_native,40,1200,4800,186.36,248.48,10.35,11.91,11.46,3407,1792,False,False,True
+Matrix_B_YaRN_Only,4,4096_yarn_scale2; 8192_yarn_scale2; 12288_yarn_scale2; 16384_yarn_scale2,20,600,2400,186.36,124.24,5.18,5.95,5.73,3407,1792,False,False,True
+Matrix_B_YaRN_Only,4,4096_yarn_scale2; 8192_yarn_scale2; 12288_yarn_scale2; 16384_yarn_scale2,30,900,3600,186.36,186.36,7.76,8.93,8.59,3407,1792,False,False,True
+Matrix_B_YaRN_Only,4,4096_yarn_scale2; 8192_yarn_scale2; 12288_yarn_scale2; 16384_yarn_scale2,40,1200,4800,186.36,248.48,10.35,11.91,11.46,3407,1792,False,False,True
+Matrix_AB_Full_Paired,8,4096_native; 8192_native; 12288_native; 16384_native; 4096_yarn_scale2; 8192_yarn_scale2; 12288_yarn_scale2; 16384_yarn_scale2,20,600,4800,186.36,248.48,10.35,11.91,11.46,3407,1792,True,True,True
+Matrix_AB_Full_Paired,8,4096_native; 8192_native; 12288_native; 16384_native; 4096_yarn_scale2; 8192_yarn_scale2; 12288_yarn_scale2; 16384_yarn_scale2,30,900,7200,186.36,372.71,15.53,17.86,17.19,3407,1792,True,True,True
+Matrix_AB_Full_Paired,8,4096_native; 8192_native; 12288_native; 16384_native; 4096_yarn_scale2; 8192_yarn_scale2; 12288_yarn_scale2; 16384_yarn_scale2,40,1200,9600,186.36,496.95,20.71,23.81,22.92,3407,1792,True,True,True
+Matrix_C4_Essential_Paired,4,4096_native; 8192_native; 16384_native; 16384_yarn_scale2,20,600,2400,214.25,142.83,5.95,6.84,6.57,3407,1792,True,False,False
+Matrix_C4_Essential_Paired,4,4096_native; 8192_native; 16384_native; 16384_yarn_scale2,30,900,3600,214.25,214.25,8.93,10.27,9.86,3407,1792,True,False,False
+Matrix_C4_Essential_Paired,4,4096_native; 8192_native; 16384_native; 16384_yarn_scale2,40,1200,4800,214.25,285.67,11.9,13.69,13.15,3407,1792,True,False,False
+Matrix_C5_Essential_Plus_8K_YaRN,5,4096_native; 8192_native; 8192_yarn_scale2; 16384_native; 16384_yarn_scale2,20,600,3000,197.66,164.72,6.86,7.89,7.59,3407,1792,True,True,False
+Matrix_C5_Essential_Plus_8K_YaRN,5,4096_native; 8192_native; 8192_yarn_scale2; 16384_native; 16384_yarn_scale2,30,900,4500,197.66,247.08,10.29,11.84,11.38,3407,1792,True,True,False
+Matrix_C5_Essential_Plus_8K_YaRN,5,4096_native; 8192_native; 8192_yarn_scale2; 16384_native; 16384_yarn_scale2,40,1200,6000,197.66,329.44,13.73,15.79,15.18,3407,1792,True,True,False
+Matrix_C6_Essential_Plus_8K_12K_YaRN,6,4096_native; 8192_native; 8192_yarn_scale2; 12288_yarn_scale2; 16384_native; 16384_yarn_scale2,20,600,3600,201.5,201.5,8.4,9.66,9.29,3407,1792,True,True,True
+Matrix_C6_Essential_Plus_8K_12K_YaRN,6,4096_native; 8192_native; 8192_yarn_scale2; 12288_yarn_scale2; 16384_native; 16384_yarn_scale2,30,900,5400,201.5,302.25,12.59,14.48,13.94,3407,1792,True,True,True
+Matrix_C6_Essential_Plus_8K_12K_YaRN,6,4096_native; 8192_native; 8192_yarn_scale2; 12288_yarn_scale2; 16384_native; 16384_yarn_scale2,40,1200,7200,201.5,403.01,16.79,19.31,18.58,3407,1792,True,True,True

@@ -1,0 +1,10 @@
+language,code,xquad_split,dakshina_passages_checked,exact_nfc_passages,substring_ge40_passages,ngram_8_passages,raw_2x5gram_passages,distinctive_2x5gram_df_le20_passages,generic_5gram_only_passages,distinctive_excluded_page_ids,generic_only_retained_page_ids,raw_old_rule_page_ids
+Bengali,bn,train,194900,0,0,0,0,0,0,0,0,0
+Bengali,bn,dev,194900,0,0,0,0,0,0,0,0,0
+Bengali,bn,test,194900,0,0,0,9,9,0,9,0,9
+Hindi,hi,train,239127,0,0,0,8,5,3,5,1,6
+Hindi,hi,dev,239127,0,0,0,42,12,30,12,29,41
+Hindi,hi,test,239127,0,0,10,1934,261,1673,246,1397,1643
+Tamil,ta,train,292894,0,0,0,0,0,0,0,0,0
+Tamil,ta,dev,292894,0,0,0,0,0,0,0,0,0
+Tamil,ta,test,292894,0,0,0,0,0,0,0,0,0

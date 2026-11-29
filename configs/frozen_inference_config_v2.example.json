@@ -1,0 +1,109 @@
+{
+  "_comment": "Sanitized public reference template matching frozen_inference_config_v2 parameters (local machine paths removed).",
+  "schema_version": "sarvam1_inference_config_v2",
+  "model": {
+    "hf_repo": "bartowski/sarvam-1-GGUF",
+    "filename": "sarvam-1-Q4_K_M.gguf",
+    "quantization": "Q4_K_M (general.file_type=15, Q4_K + Q6_K, 4.90 BPW, imatrix, 2.53B params)",
+    "size_bytes": 1547736928,
+    "sha256": "608cf36dc3f79d608a6d4f7c41c81e663bd919c44ac2d61af4029a0c2322c937",
+    "native_context_length": 8192,
+    "native_rope_freq_base": 10000.0,
+    "tokenizer": {
+      "type": "SPM",
+      "vocab_size": 68096,
+      "bos_token_id": 1,
+      "eos_token_id": 2,
+      "add_bos_token": true,
+      "add_eos_token": false,
+      "add_space_prefix": true
+    }
+  },
+  "runtime": {
+    "executable_example": "llama-completion",
+    "version": "10034 (505b1ed15)",
+    "cpu_offload": "-ngl 0 -fit off (CPU-only execution)"
+  },
+  "context_allocations": [
+    4096,
+    8192,
+    12288,
+    16384
+  ],
+  "generation_settings": {
+    "n_predict": 64,
+    "generation_reserve_tokens": 64,
+    "temperature": 0.0,
+    "top_k": 0,
+    "top_p": 1.0,
+    "min_p": 0.0,
+    "typical_p": 1.0,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0,
+    "dry_multiplier": 0.0,
+    "xtc_probability": 0.0,
+    "seed": 20261125,
+    "stop_rules": [
+      "EOG (</s> token id 2)",
+      "n_predict=64"
+    ],
+    "conversation_mode": false,
+    "escape_sequences": false,
+    "context_shift": false,
+    "warmup": false,
+    "offload_gpu_layers": 0,
+    "fit": "off",
+    "threads": 8,
+    "threads_batch": 8,
+    "batch_size": 2048,
+    "ubatch_size": 512,
+    "flash_attn": "auto"
+  },
+  "rope_configurations": {
+    "native": {
+      "name": "native",
+      "method": "none",
+      "rope_scaling": "none",
+      "rope_scale": 1.0,
+      "rope_freq_base": 10000.0,
+      "rope_freq_scale": 1.0,
+      "expected_runtime_freq_base": 10000.0,
+      "expected_runtime_freq_scale": 1.0,
+      "cli_args": [
+        "--rope-scaling",
+        "none"
+      ]
+    },
+    "yarn_scale2": {
+      "name": "yarn_scale2",
+      "method": "yarn",
+      "rope_scaling": "yarn",
+      "rope_scale": 2.0,
+      "yarn_orig_ctx": 8192,
+      "yarn_ext_factor": 1.0,
+      "yarn_attn_factor": 1.0,
+      "yarn_beta_slow": 1.0,
+      "yarn_beta_fast": 32.0,
+      "expected_runtime_freq_base": 10000.0,
+      "expected_runtime_freq_scale": 0.5,
+      "cli_args": [
+        "--rope-scaling",
+        "yarn",
+        "--rope-scale",
+        "2.0",
+        "--yarn-orig-ctx",
+        "8192",
+        "--yarn-ext-factor",
+        "1.0",
+        "--yarn-attn-factor",
+        "1.0",
+        "--yarn-beta-slow",
+        "1.0",
+        "--yarn-beta-fast",
+        "32.0"
+      ]
+    }
+  },
+  "reference_config_sha256": "81731acfdd41953003d8254aa5b1530351c245cd226aad4ed0fb5064109a2652"
+}

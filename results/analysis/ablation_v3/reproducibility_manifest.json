@@ -1,0 +1,45 @@
+{
+  "created_utc": "2026-11-28T07:29:49.196064+00:00",
+  "bootstrap_seed": 20261125,
+  "bootstrap_iterations": 10000,
+  "cluster_unit": "question_id (N_clusters = 10)",
+  "raw_generations_preserved_sha256": "f6571b18cf76d7184195d48191dcebc75ab7489235235275c19a3abf4f34c64b",
+  "outputs": {
+    "results/analysis/ablation_v3/ablation_v3_results_and_statistical_report.md": {
+      "sha256": "2e831c525532e9c1eb00e20ed30a6dfa57baf6d38db1b4b0573521777f461ddc",
+      "bytes": 23616
+    },
+    "results/analysis/ablation_v3/alignment_subgroups.csv": {
+      "sha256": "fd3a702a4c6fa1eaf5560940ca8551d15b7ca2fad5ffb5953381c655821364de",
+      "bytes": 2165
+    },
+    "results/analysis/ablation_v3/extraction_270_v2.jsonl": {
+      "sha256": "7d3a87a390c5355a843a53ec4fc8642314dc2817e7d3020e063faee7e8696315",
+      "bytes": 300815
+    },
+    "results/analysis/ablation_v3/generation_and_compliance_diagnostics.csv": {
+      "sha256": "b1aea667681d7ecfb9232f7c11b96caf493e1451d2c8c8eea02016fe27f060c6",
+      "bytes": 1097
+    },
+    "results/analysis/ablation_v3/paired_comparisons_summary.csv": {
+      "sha256": "621e37c25acbab102da2eed57d492745b9d402a835da215920879b13688148d7",
+      "bytes": 6674
+    },
+    "results/analysis/ablation_v3/per_language_metrics.csv": {
+      "sha256": "d09c53997b7aab91bc476b416a8120c0306c2316c8176f2e18300a52e4e82b33",
+      "bytes": 7327
+    },
+    "results/analysis/ablation_v3/per_question_paired_comparison.csv": {
+      "sha256": "e6590da000e4258f283d8a7416f12afeb64889e6cc71754a8c7b26b900643240",
+      "bytes": 39699
+    },
+    "results/analysis/ablation_v3/per_run_scoring.csv": {
+      "sha256": "bb229cf7166ec6d69cc6f635fca6dd48f7411ab5db2306d57efb50585d6a82eb",
+      "bytes": 356266
+    },
+    "results/analysis/ablation_v3/per_variant_summary.csv": {
+      "sha256": "7f826c5f27be5902db2a3d9841ecc1ba431382ba924a0adc5d0241dfd3c08cde",
+      "bytes": 3675
+    }
+  }
+}

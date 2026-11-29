@@ -1,0 +1,106 @@
+{
+  "created_utc": "2026-11-27T13:14:06.323906+00:00",
+  "bootstrap_seed": 20261125,
+  "bootstrap_iterations": 10000,
+  "cluster_unit": "question_id (N_clusters = 10)",
+  "inputs": {
+    "results/inference/pilot_900/raw_generations.jsonl": {
+      "sha256": "77b74a9536bfd3d3402b2f39b1634d4ff4b6e424289aa37323ddb56fa17820ff",
+      "preserved_byte_for_byte": true
+    },
+    "results/inference/pilot_900/runs_manifest.csv": {
+      "sha256": "07246c93c5d6af97a71a6a507277ca9afeba52406f09508eca2a8d4efee2f300"
+    },
+    "results/inference/pilot_900_matrix_manifest.csv": {
+      "sha256": "2f6fb981a611e7b1d12fb499955a2e57e120da1eca6ebdcf5a1e1ac774dba175"
+    },
+    "results/inference/frozen_inference_config_v2.json": {
+      "sha256": "e964ea1497b6360fc531297c6b27f74abe4ccd2b22f91f9c286f55a708605494",
+      "internal_config_sha256": "81731acfdd41953003d8254aa5b1530351c245cd226aad4ed0fb5064109a2652"
+    },
+    "metadata/pilot_10_questions_design.csv": {
+      "sha256": "ba1a15bc731ca377c4c8008836dc08984c233d04a6f50c6e81e0eafe3ac4ef51"
+    },
+    "data/generated/pilot_tracks/track_a.jsonl": {
+      "sha256": "dfa2d2eff374a110c334541f4f43f8d9ca8a891db745bec3ee22ebf2fef41777"
+    },
+    "data/generated/pilot_tracks/track_b.jsonl": {
+      "sha256": "9c79314a98b1f73457e51c5d4e45bc2f6fe93df9e40f63d02bb5ce45704bc14e"
+    }
+  },
+  "scripts": {
+    "src/answer_extraction.py": "4fba7b51b0e15c2c522923e46ccf52514fd1e39608fecb06976e5f21539bda7c",
+    "src/scoring_metrics.py": "dd2157f05962abda927cea238407bbd400a6c3c31aca30e03dc66f9eb3f99e8f",
+    "src/analyze_pilot_900.py": "ce841ad51cdc7fd6520418a4bf7ace099caf49f38abbe5868048c50795b88b9e"
+  },
+  "outputs": {
+    "results/analysis/pilot_900/answer_alignment_subgroups.csv": {
+      "sha256": "ff74e169c415ddaaefd665cf7377e8eed9694cf68dc5227c92cd6a128252b6fb",
+      "bytes": 5544
+    },
+    "results/analysis/pilot_900/canonical_900.jsonl": {
+      "sha256": "1007aa968d0b08ef732adbae771fb5a27b7db0bce758a2af3d3f64758a8110ab",
+      "bytes": 3469463
+    },
+    "results/analysis/pilot_900/conditional_valid_extraction_metrics.csv": {
+      "sha256": "72317c0e6aec917603701b3c55020c892e7d05cf8632d56bf144d51a305e3f7d",
+      "bytes": 3503
+    },
+    "results/analysis/pilot_900/context_length_comparison.csv": {
+      "sha256": "cea831f9553918aefc2b838a92c177d7dfd81d158f3a7e705ec86d92bfa5e38e",
+      "bytes": 1515
+    },
+    "results/analysis/pilot_900/duplicate_error_audit.csv": {
+      "sha256": "3e28e392afa6440166fcf49035411082f88ad98bafe19b0e2552aa2dfe816f45",
+      "bytes": 3196
+    },
+    "results/analysis/pilot_900/duplicate_error_audit.json": {
+      "sha256": "f977fa2dc13d8927b7350c5cddcc512a869baa8c0fccdbf8d4751a4c80ced186",
+      "bytes": 5824
+    },
+    "results/analysis/pilot_900/evidence_position_comparison.csv": {
+      "sha256": "f1ea0830ff658f795da46235da707b8f3568dcd5c8178cd7101cb893609891e3",
+      "bytes": 6276
+    },
+    "results/analysis/pilot_900/extraction_900.jsonl": {
+      "sha256": "5368f392f1ae10823abe816365c657ad497dfe02f5d9a42442842b34ab799b3d",
+      "bytes": 1483636
+    },
+    "results/analysis/pilot_900/generation_diagnostics.csv": {
+      "sha256": "d6145a96b31019abfda6fd6f9df4a686f0f327d4c9a11d2d5c82331b7f031a58",
+      "bytes": 3291
+    },
+    "results/analysis/pilot_900/normalization_spec_v1.md": {
+      "sha256": "659e2fdd541666b1dde0f0c9efa5102ad0d9c3b4c44fdfcc923cac6ae1dc1e60",
+      "bytes": 3168
+    },
+    "results/analysis/pilot_900/paired_comparisons_summary.csv": {
+      "sha256": "85a067b6e3d3f08f207b36677e8008ae32408a215b88e4c5da2141e0e3f5c957",
+      "bytes": 14261
+    },
+    "results/analysis/pilot_900/per_condition_metrics.csv": {
+      "sha256": "e7d45ef8d7f4af69feec3f33d8c53b5f4d3fa8b801b3763978a1cb3213ecf1bf",
+      "bytes": 2905
+    },
+    "results/analysis/pilot_900/per_language_metrics.csv": {
+      "sha256": "7751e0d9fbbc843ebb74e626722b2076de67e1ca25a00471f733acb1753ba9dd",
+      "bytes": 7031
+    },
+    "results/analysis/pilot_900/per_question_paired_comparison.csv": {
+      "sha256": "e42f0c236e8acf2efb20614b6166db0956e270b68af87337e8497ff79c7887d9",
+      "bytes": 25330
+    },
+    "results/analysis/pilot_900/per_run_scoring.csv": {
+      "sha256": "5d516b635bc1612bc7cf10db267b3eb2de932613f77c0bfc90b6a67e4dfb05f7",
+      "bytes": 1299514
+    },
+    "results/analysis/pilot_900/results_report.md": {
+      "sha256": "653641600a7ede3b541377a84c8a64deda78b4405b224602c74fd6594e6b0b34",
+      "bytes": 14039
+    },
+    "results/analysis/pilot_900/statistical_analysis_report.md": {
+      "sha256": "be810b53fb6e53a073ec14834fe198da2c41982e0074497131024e621b4a9204",
+      "bytes": 14841
+    }
+  }
+}

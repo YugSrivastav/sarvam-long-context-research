@@ -1,0 +1,37 @@
+{
+  "created_utc": "2026-11-28T20:29:57.348649+00:00",
+  "bootstrap_seed": 20261125,
+  "bootstrap_iterations": 10000,
+  "primary_cluster_unit": "passage_group_id (N_clusters = 8)",
+  "raw_generations_preserved_sha256": "cb84d3689f57a5a0af9b35fd6733b48231adfca992607f701ed6660a5a38147c",
+  "outputs": {
+    "results/inference/ablation_v3_validation/analysis/extraction_258_v2.jsonl": {
+      "sha256": "e6a7cc7ff2d82d2ddf62bacbac2328ed7d36be33c6a01633c44b62b90801326a",
+      "bytes": 433246
+    },
+    "results/inference/ablation_v3_validation/analysis/generalization_comparison.csv": {
+      "sha256": "762a8f73c9f85a85b9c10d6c95e4368df1a44e2730a85642d28397bf7e178cdd",
+      "bytes": 2829
+    },
+    "results/inference/ablation_v3_validation/analysis/paired_13_all3_subset_summary.csv": {
+      "sha256": "d0c1d9fd4c13b969763e0db3b5f83a73088cbb1edd2058bc0c3fd9be82a99c9b",
+      "bytes": 3219
+    },
+    "results/inference/ablation_v3_validation/analysis/per_passage_group_metrics.csv": {
+      "sha256": "3d2fce919a9dfc2cf16e89b735f5b39627944ead1bcef23c455a30c195414946",
+      "bytes": 7576
+    },
+    "results/inference/ablation_v3_validation/analysis/per_run_scoring.csv": {
+      "sha256": "ebcec96ad81124ed5f336f68455a7fe7ca75e96b75faf709149fcc67eaeb9ca2",
+      "bytes": 185124
+    },
+    "results/inference/ablation_v3_validation/analysis/validation_paired_contrasts.csv": {
+      "sha256": "481b9309d7c62368bff47f9d56e3e9e7d18724716e03dba77cfa0ae93e43f021",
+      "bytes": 1244
+    },
+    "results/inference/ablation_v3_validation/analysis/validation_summary.csv": {
+      "sha256": "444a34319233ea7c0913efd095f0107eadd1bdc8a9bab71862dd9d57936a3fb7",
+      "bytes": 4823
+    }
+  }
+}

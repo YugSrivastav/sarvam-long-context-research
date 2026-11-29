@@ -1,0 +1,11 @@
+language,code,examples,avg_context_chars,max_context_chars,fields
+Bengali,bn,111,708.3,1739,"id,question,answers,context,title,lang"
+Gujarati,gu,111,744.6,1703,"id,question,answers,context,title,lang"
+Hindi,hi,111,800.5,2062,"id,question,answers,context,title,lang"
+Kannada,kn,111,816.4,2054,"id,question,answers,context,title,lang"
+Malayalam,ml,111,842.8,2108,"id,question,answers,context,title,lang"
+Marathi,mr,111,731.9,1867,"id,question,answers,context,title,lang"
+Odia,or,111,751.5,1797,"id,question,answers,context,title,lang"
+Punjabi,pa,111,758.2,1947,"id,question,answers,context,title,lang"
+Tamil,ta,111,867.0,1995,"id,question,answers,context,title,lang"
+Telugu,te,110,739.5,1719,"id,question,answers,context,title,lang"

@@ -1,0 +1,11 @@
+language,qa_examples,unique_passages,unique_titles,total_unique_passage_tokens,average_passage_tokens,largest_passage_tokens,largest_questions_per_passage
+Bengali,111,18,1,4760,264.44,576,14
+Gujarati,111,18,1,4157,230.94,471,14
+Hindi,111,18,1,4203,233.5,507,14
+Kannada,111,18,1,4244,235.78,511,14
+Malayalam,111,18,1,4535,251.94,624,14
+Marathi,111,18,1,3306,183.67,377,14
+Odia,111,18,1,4631,257.28,524,14
+Punjabi,111,18,1,4370,242.78,529,14
+Tamil,111,18,1,3858,214.33,416,14
+Telugu,110,18,1,3903,216.83,426,14

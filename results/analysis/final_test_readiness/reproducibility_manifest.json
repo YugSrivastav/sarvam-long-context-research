@@ -1,0 +1,41 @@
+{
+  "created_utc": "2026-11-29T07:04:15.774442+00:00",
+  "experiment": "ten_language_xquad_test_c7_g30_readiness",
+  "final_prompts_generated": false,
+  "test_inference_executed": false,
+  "bn_hi_ta_frozen_identical": true,
+  "outputs": {
+    "results/analysis/final_test_readiness/c7_execution_manifest_spec_6300.csv": {
+      "sha256": "1eadec284811b446974a5fe1d6b52160511612159d6bf61100733c110bd2a5df",
+      "bytes": 1382894
+    },
+    "results/analysis/final_test_readiness/c7_updated_runtime_estimates.csv": {
+      "sha256": "6b713488848dd79dcfb6cd2c6899e980fbd4a2b5ac0cb473149555ba5435c3ed",
+      "bytes": 739
+    },
+    "results/analysis/final_test_readiness/final_test_readiness_report.md": {
+      "sha256": "b206997c9a78bcb703b3fd0837f37d2f7013925e4d655529e303be8695a15241",
+      "bytes": 13642
+    },
+    "results/analysis/final_test_readiness/g30_selected_evidence_manifest.csv": {
+      "sha256": "41615e4be2a46b298cfa67df7846c94ed3876f0878cd2bfa1ab045411468258a",
+      "bytes": 8399
+    },
+    "results/analysis/final_test_readiness/independent_translation_validation_review_10lang.md": {
+      "sha256": "6f2b3d3520d1682e0e00fd1aeb6dcccebee07a3be46c4ad5338f9c2fb63517de",
+      "bytes": 8098
+    },
+    "results/analysis/final_test_readiness/invariant_and_budget_verification_300.csv": {
+      "sha256": "001b9a948db36393a9c8482d0d15264e9692a262befe394d87ea7f867a074050",
+      "bytes": 27307
+    },
+    "results/analysis/final_test_readiness/pool_210_distractor_inventory.csv": {
+      "sha256": "8d799870b8fb678f9f6110b078174102c1de2fc636da773ad12c2b01bf064626",
+      "bytes": 18283
+    },
+    "results/analysis/final_test_readiness/ten_language_variant_b_wrappers.csv": {
+      "sha256": "30552d99820da6291a1b913a7ea67348eb1c7dd34fe93f091202a0b0989a6f5e",
+      "bytes": 555
+    }
+  }
+}

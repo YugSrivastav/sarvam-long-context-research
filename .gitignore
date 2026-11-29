@@ -1,0 +1,121 @@
+# Python virtual environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Model weights, GGUF binaries, and Hugging Face cache
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+.cache/
+huggingface/
+
+# External third-party reference clones
+references/
+
+# Raw downloaded datasets and cleaned external corpora
+# (XQuAD-IN, Dakshina, IndicNews remain excluded under external license terms)
+data/raw/
+data/clean/
+data/generated/
+
+# Experiment inference raw outputs, prompt caches, runtime logs, and lock files
+results/inference/*/raw_generations.jsonl
+results/inference/*/failed_attempts.jsonl
+results/inference/*/execution_schedule.csv
+results/inference/*/execution_schedule_meta.json
+results/inference/*/runs_manifest.csv
+results/inference/*/_tmp_prompts/
+results/inference/*/logs/
+results/inference/*/.runner.lock
+results/inference/*/resume_duplicate_or_error_audit.jsonl
+results/inference/*/quarantine_audit.csv
+results/inference/*/verification_summary.json
+results/inference/*/generation_diagnostics_summary.csv
+results/inference/*/runtime_diagnostics_summary.csv
+results/inference/*/validation_prompts_*.jsonl
+results/inference/*/validation_*_manifest.csv
+results/inference/*/validation_eligibility_audit.csv
+results/inference/*/validation_diagnostics.csv
+results/inference/pilot_900_matrix_manifest.csv
+results/retrieval-9k.log
+
+# Large generated prompt variants and per-run extracted text files
+results/ablation_v2/prompt_variants_v2.jsonl
+results/ablation_v2/ablation_270_manifest.csv
+results/ablation_v2/english_blinded_manual_review_*.csv
+results/ablation_v2/extraction_v2_sensitivity_900.csv
+results/ablation_v3/prompt_variants_v3.jsonl
+results/ablation_v3/ablation_270_manifest_v3.csv
+results/analysis/*/canonical_*.jsonl
+results/analysis/*/extraction_*.jsonl
+results/analysis/*/per_run_scoring.csv
+results/analysis/*/english_output_*.csv
+results/analysis/*/flagged_extractions_sample.csv
+results/analysis/*/empty_extractions_audit.csv
+results/inference/*/analysis/extraction_*.jsonl
+results/inference/*/analysis/per_run_scoring.csv
+results/analysis/final_test_readiness/c7_execution_manifest_spec_6300.csv
+
+# Files containing XQuAD-IN benchmark question/answer text snippets
+metadata/dev_contamination_collisions.csv
+metadata/dev_methodology_v2_collisions.csv
+metadata/pilot_10_questions_design.csv
+metadata/unicode_normalization_examples.csv
+results/analysis/prompt_diagnostic_audit/translated_mismatch_15_pairs.csv
+
+# Machine-local paths in early scratch files, local configs, and validation script
+prompt_12k.txt
+results/inference/frozen_inference_config.json
+results/inference/frozen_inference_config_v2.json
+src/validate_final_test_6300.py
+
+# Historical reports containing workspace file:// URIs (kept locally, excluded from public release)
+metadata/pilot_540_validation_summary.md
+results/ablation_v2/ablation_validation_report.md
+results/ablation_v2/evaluation_criteria_v2.md
+results/ablation_v2/extraction_protocol_v2.md
+results/ablation_v2/independent_translation_validation_review.md
+results/ablation_v2/preflight_validation_report.md
+results/ablation_v2/prompt_translation_review.md
+results/ablation_v3/ablation_validation_report_v3.md
+results/ablation_v3/independent_translation_validation_review_v3.md
+results/ablation_v3/prompt_translation_review_v3.md
+results/analysis/ablation_v3/ablation_v3_results_and_statistical_report.md
+results/analysis/final_test_design/final_test_evaluation_protocol_and_feasibility_report.md
+results/analysis/final_test_design_v2/final_test_design_v2_report.md
+results/analysis/final_test_readiness/final_test_readiness_report.md
+results/analysis/final_test_readiness/independent_translation_validation_review_10lang.md
+results/analysis/final_test_readiness_v2/final_test_6300_validation_report.md
+results/analysis/pilot_900/normalization_spec_v1.md
+results/analysis/pilot_900/results_report.md
+results/analysis/prompt_diagnostic_audit/prompt_diagnostic_audit_report.md
+results/inference/ablation_v3/completion_report.md
+results/inference/ablation_v3_validation/validation_report.md
+results/inference/answer_extraction_protocol_v1.md
+results/inference/pilot_900/completion_report.md
+
+# Secrets, credentials, and environment overrides
+.env
+.env.*
+*.key
+*.pem
+*.token
+secrets/
+
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

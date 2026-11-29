@@ -1,0 +1,11 @@
+language,examples,unique_question_ids,duplicate_question_ids,unique_passages,passage_question_min,passage_question_max
+bn,1190,1190,0,240,1,17
+gu,1190,1190,0,240,1,17
+hi,1190,1190,0,240,1,17
+kn,1190,1190,0,240,1,17
+ml,1190,1190,0,240,1,17
+mr,1190,1190,0,240,1,17
+or,1190,1190,0,240,1,17
+pa,1190,1190,0,240,1,17
+ta,1190,1190,0,240,1,17
+te,1190,1190,0,240,1,17

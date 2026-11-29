@@ -1,0 +1,23 @@
+{
+  "created_utc": "2026-11-29T09:19:33.430837+00:00",
+  "validated_prompts": 6300,
+  "inference_executed": false,
+  "outputs": {
+    "results/analysis/final_test_readiness_v2/final_test_6300_validation_report.md": {
+      "sha256": "3cc6a2131cdf992655405cda94e36183dc13bca897f3af199e2cf5f63803ff2b",
+      "bytes": 5995
+    },
+    "results/analysis/final_test_readiness_v2/token_and_position_summary_by_cond.csv": {
+      "sha256": "b9375da965d2500f8fba320f17d901fc930e74453db307d4faab5c0d820a72d4",
+      "bytes": 1038
+    },
+    "results/analysis/final_test_readiness_v2/token_and_position_summary_by_lang.csv": {
+      "sha256": "c919b60f7521065930ec28d9f14244176ce2dd0e355091989135a3c56996d853",
+      "bytes": 1075
+    },
+    "results/analysis/final_test_readiness_v2/token_and_position_summary_by_seq_x_lang.csv": {
+      "sha256": "5c64cb8fd72e6b415afda2efad5114a944c42a942f5b66d12e3f97f0f5f6c548",
+      "bytes": 3704
+    }
+  }
+}

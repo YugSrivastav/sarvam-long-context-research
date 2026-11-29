@@ -1,0 +1,4 @@
+language_code,sample_prompt_id,header_A_tokens,header_B_tokens,header_C_tokens,footer_A_tokens,footer_B_tokens,footer_C_tokens,full_prompt_A_tokens,full_prompt_B_tokens,full_prompt_C_tokens,delta_B_minus_A_exact,delta_C_minus_A_exact
+bn,track_a__bn__5730b6592461fd1900a9cfcf__seq4096__pos10,43,44,57,35,32,30,4024,4022,4033,-2,9
+hi,track_a__hi__5730b6592461fd1900a9cfcf__seq4096__pos10,43,50,66,43,43,39,4016,4023,4035,7,19
+ta,track_a__ta__5730b6592461fd1900a9cfcf__seq4096__pos10,43,50,61,40,42,38,4025,4034,4041,9,16

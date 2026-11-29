@@ -1,0 +1,10 @@
+language,code,xquad_split,xquad_unique_passages,dakshina_passages_checked,exact_nfc_matches,substring_matches_ge40ch,ngram_8_matches,ngram_2x5_matches,ngram_matches_8g_or_2x5g,total_flagged_passages,total_flagged_page_ids
+Bengali,bn,train,20,194900,0,0,0,0,0,0,0
+Bengali,bn,dev,18,194900,0,0,0,0,0,0,0
+Bengali,bn,test,240,194900,0,0,0,9,9,9,9
+Hindi,hi,train,20,239127,0,0,0,8,8,8,6
+Hindi,hi,dev,18,239127,0,0,0,42,42,42,41
+Hindi,hi,test,240,239127,0,0,10,1934,1934,1934,1643
+Tamil,ta,train,20,292894,0,0,0,0,0,0,0
+Tamil,ta,dev,18,292894,0,0,0,0,0,0,0
+Tamil,ta,test,240,292894,0,0,0,0,0,0,0

@@ -1,0 +1,11 @@
+language_code,language,frozen_from_ablation_v3,header_gguf_tokens,footer_empty_q_gguf_tokens,total_wrapper_gguf_tokens,header_sha256
+bn,Bengali,True,45,15,60,a21901b0c0898681
+gu,Gujarati,False,48,18,66,020d26cdfd6e1bc2
+hi,Hindi,True,50,17,67,67f56781a31ef043
+kn,Kannada,False,44,19,63,cfe3303c21dacc21
+ml,Malayalam,False,52,20,72,8f8af4f34ccc4bae
+mr,Marathi,False,40,18,58,6e44ac2eaf2e2d45
+or,Odia,False,60,25,85,39cd3b75b190cdfd
+pa,Punjabi,False,50,18,68,c12b2707b53579e0
+ta,Tamil,True,51,19,70,ce48ff2cf80a3ade
+te,Telugu,False,48,19,67,e8aa69162a518c2a

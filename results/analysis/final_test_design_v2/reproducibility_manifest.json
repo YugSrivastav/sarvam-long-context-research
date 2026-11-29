@@ -1,0 +1,37 @@
+{
+  "created_utc": "2026-11-28T21:52:05.192376+00:00",
+  "experiment": "final_test_design_v2_common_xquad_pool_G30_C7",
+  "test_inference_executed": false,
+  "final_prompts_generated": false,
+  "xquad_in_test_files_untouched": 10,
+  "outputs": {
+    "results/analysis/final_test_design_v2/c7_execution_cost_report.csv": {
+      "sha256": "6b713488848dd79dcfb6cd2c6899e980fbd4a2b5ac0cb473149555ba5435c3ed",
+      "bytes": 739
+    },
+    "results/analysis/final_test_design_v2/final_test_design_v2_report.md": {
+      "sha256": "09e4ae178839c23b42e8018a454a5f97f89c10e3fca490c22496cd9a13b71328",
+      "bytes": 12792
+    },
+    "results/analysis/final_test_design_v2/g30_selected_evidence_manifest.csv": {
+      "sha256": "41615e4be2a46b298cfa67df7846c94ed3876f0878cd2bfa1ab045411468258a",
+      "bytes": 8399
+    },
+    "results/analysis/final_test_design_v2/per_language_capacity_summary.csv": {
+      "sha256": "122d8aee25682adce4fc5bb858aab67770a4b2ebac8a86d47fb4e46cb4a22343",
+      "bytes": 990
+    },
+    "results/analysis/final_test_design_v2/per_question_language_gguf_capacity.csv": {
+      "sha256": "d34106c90ad2e68089999859a1b0eaa3bcb9210a3438d844dc5bb79c61ffe38f",
+      "bytes": 49031
+    },
+    "results/analysis/final_test_design_v2/pool_210_distractor_inventory.csv": {
+      "sha256": "8d799870b8fb678f9f6110b078174102c1de2fc636da773ad12c2b01bf064626",
+      "bytes": 18283
+    },
+    "results/analysis/final_test_design_v2/strict_cross_lang_contamination.csv": {
+      "sha256": "ce5db62426f8a1c2644667055a6900a80e39ab2e5140880d36a15e9c98a18e9a",
+      "bytes": 3977
+    }
+  }
+}

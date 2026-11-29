@@ -1,0 +1,9 @@
+condition,seq_len,rope_config,runs,mean_sec_per_run,p95_sec_per_run,expected_cpu_hours,continuous_24_7_days,realistic_days_plus15pct,host_ram_mib,kv_cache_mib
+4096_native,4096,native,900,61.14,67.28,15.29,0.64,0.73,2063,448
+8192_native,8192,native,900,131.32,145.87,32.83,1.37,1.57,2511,896
+8192_yarn_scale2,8192,yarn_scale2,900,131.32,145.87,32.83,1.37,1.57,2511,896
+12288_native,12288,native,900,220.7,245.13,55.17,2.3,2.64,2959,1344
+12288_yarn_scale2,12288,yarn_scale2,900,220.7,245.13,55.17,2.3,2.64,2959,1344
+16384_native,16384,native,900,332.27,366.82,83.07,3.46,3.98,3407,1792
+16384_yarn_scale2,16384,yarn_scale2,900,332.27,366.82,83.07,3.46,3.98,3407,1792
+TOTAL_C7,16384,mixed_7cond,6300,204.25,226.13,357.43,14.89,17.13,3407,1792

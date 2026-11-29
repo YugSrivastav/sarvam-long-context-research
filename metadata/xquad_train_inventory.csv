@@ -1,0 +1,11 @@
+language,code,examples,unique_question_ids,duplicate_question_ids,unique_passages_raw,unique_passages_nfc,q_per_passage_min,q_per_passage_max,total_passage_tokens_nfc,avg_passage_tokens_nfc,min_passage_tokens_nfc,max_passage_tokens_nfc,total_passage_tokens_raw,avg_passage_tokens_raw,min_passage_tokens_raw,max_passage_tokens_raw,qid_overlap_dev,qid_overlap_test,nfc_passage_overlap_dev,nfc_passage_overlap_test,raw_passage_overlap_dev,raw_passage_overlap_test,repeated_groups_train_dev,schema_ok,top_keys,bad_examples,bad_answers,empty_text_fields,non_empty_titles,answer_start_values
+Bengali,bn,103,103,0,20,20,4,9,4514,225.7,46,389,4850,242.5,46,402,0,0,0,0,0,0,0,True,"canary,examples",0,0,0,0,-1
+Gujarati,gu,103,103,0,20,20,4,9,5698,284.9,52,501,5698,284.9,52,501,0,0,0,0,0,0,0,True,"canary,examples",0,0,0,0,-1
+Hindi,hi,103,103,0,20,20,4,9,5223,261.15,44,404,5241,262.05,44,404,0,0,0,0,0,0,0,True,"canary,examples",0,0,0,0,-1
+Kannada,kn,103,103,0,20,20,4,9,5397,269.85,59,454,5397,269.85,59,454,0,0,0,0,0,0,0,True,"canary,examples",0,0,0,0,-1
+Malayalam,ml,103,103,0,20,20,4,9,6320,316.0,57,558,6681,334.05,59,592,0,0,0,0,0,0,0,True,"canary,examples",0,0,0,0,-1
+Marathi,mr,103,103,0,20,20,4,9,4197,209.85,35,359,4197,209.85,35,359,0,0,0,0,0,0,0,True,"canary,examples",0,0,0,0,-1
+Odia,or,103,103,0,20,20,4,9,5596,279.8,50,469,5699,284.95,50,469,0,0,0,0,0,0,0,True,"canary,examples",0,0,0,0,-1
+Punjabi,pa,103,103,0,20,20,4,9,5193,259.65,47,407,5625,281.25,47,431,0,0,0,0,0,0,0,True,"canary,examples",0,0,0,0,-1
+Tamil,ta,103,103,0,20,20,4,9,5264,263.2,57,433,5264,263.2,57,433,0,0,0,0,0,0,0,True,"canary,examples",0,0,0,0,-1
+Telugu,te,103,103,0,20,20,4,9,5073,253.65,50,439,5073,253.65,50,439,0,0,0,0,0,0,0,True,"canary,examples",0,0,0,0,-1

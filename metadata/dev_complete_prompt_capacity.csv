@@ -1,0 +1,11 @@
+language,code,dev_examples,max_complete_tokens_min,max_complete_tokens_median,max_complete_tokens_mean,max_complete_tokens_max,support_4096_count,support_8192_count,shortfall_8192_count,worst_shortfall_8192_tokens,whole_doc_pack_8192_max_gap
+Bengali,bn,111,8725,8736.0,8736.55,8750,111,111,0,0,320
+Gujarati,gu,111,10342,10355.0,10355.15,10371,111,111,0,0,83
+Hindi,hi,111,9920,9933.0,9933.65,9952,111,111,0,0,114
+Kannada,kn,111,10142,10152.0,10153.71,10175,111,111,0,0,273
+Malayalam,ml,111,11347,11361.0,11361.92,11381,111,111,0,0,39
+Marathi,mr,111,8011,8020.0,8020.41,8035,111,0,111,181,181
+Odia,or,111,10692,10704.0,10704.79,10725,111,111,0,0,76
+Punjabi,pa,111,9815,9827.0,9828.23,9845,111,111,0,0,243
+Tamil,ta,111,9623,9634.0,9633.88,9648,111,111,0,0,58
+Telugu,te,110,9474,9487.0,9487.26,9510,110,110,0,0,146

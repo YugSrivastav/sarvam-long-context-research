@@ -1,0 +1,126 @@
+{
+  "task1_259_overall": {
+    "group_type": "overall",
+    "group_value": "ALL_259",
+    "n_total": 259,
+    "pure_ascii_latin": 240,
+    "mixed_indic_and_ascii": 19,
+    "Plausible English translation of the expected answer": 76,
+    "Relevant but incomplete English answer": 111,
+    "Unrelated English continuation": 53,
+    "Structural continuation": 4,
+    "Nonsensical or malformed output": 15
+  },
+  "task1_329_all_valid_ascii_count": 329,
+  "task2_empty_total": 35,
+  "task2_empty_subtypes": {
+    "skipped_directly_to_next_doc_or_question": 12,
+    "early_collapse_end_of_text": 10,
+    "starts_with_inst_tag_hiding_content": 13
+  },
+  "task2_unbracketed_doc_leaks": 2,
+  "task2_long_nonloop_total": 131,
+  "task2_long_nonloop_le8k": 73,
+  "task2_long_nonloop_le8k_f1pos": 43,
+  "task2_dev_all_bn_hi_ta_questions": 333,
+  "task2_dev_gold_gt12w": 0,
+  "task2_dev_gold_gt120c": 0,
+  "task3_mismatch_pairs": 15,
+  "task3_cause_counts": {
+    "morphology_inflection_and_tense_split": 1,
+    "translation_paraphrase_and_morpheme_split": 1,
+    "clause_boundary_and_pronoun_drop": 1,
+    "compound_and_hyphenation_mismatch": 1,
+    "word_order_and_inflection_mismatch": 1,
+    "morphology_postposition_vs_infinitive": 1,
+    "translation_paraphrase_across_clauses": 1,
+    "morphology_passive_to_optative_noun_phrase": 1,
+    "morphology_case_postposition_and_modifier_split": 1,
+    "morphology_genitive_postposition": 1,
+    "modifier_insertion_and_postposition": 1,
+    "morphology_accusative_agglutinative_suffix": 1,
+    "clause_boundary_and_complementizer": 1,
+    "word_separation_and_paraphrase": 1,
+    "morphology_comitative_agglutinative_suffix": 1
+  },
+  "task4_wrapper_budgets": [
+    {
+      "language_code": "bn",
+      "sample_prompt_id": "track_a__bn__5730b6592461fd1900a9cfcf__seq4096__pos10",
+      "header_A_tokens": 43,
+      "header_B_tokens": 44,
+      "header_C_tokens": 57,
+      "footer_A_tokens": 35,
+      "footer_B_tokens": 32,
+      "footer_C_tokens": 30,
+      "full_prompt_A_tokens": 4024,
+      "full_prompt_B_tokens": 4022,
+      "full_prompt_C_tokens": 4033,
+      "delta_B_minus_A_exact": -2,
+      "delta_C_minus_A_exact": 9
+    },
+    {
+      "language_code": "hi",
+      "sample_prompt_id": "track_a__hi__5730b6592461fd1900a9cfcf__seq4096__pos10",
+      "header_A_tokens": 43,
+      "header_B_tokens": 50,
+      "header_C_tokens": 66,
+      "footer_A_tokens": 43,
+      "footer_B_tokens": 43,
+      "footer_C_tokens": 39,
+      "full_prompt_A_tokens": 4016,
+      "full_prompt_B_tokens": 4023,
+      "full_prompt_C_tokens": 4035,
+      "delta_B_minus_A_exact": 7,
+      "delta_C_minus_A_exact": 19
+    },
+    {
+      "language_code": "ta",
+      "sample_prompt_id": "track_a__ta__5730b6592461fd1900a9cfcf__seq4096__pos10",
+      "header_A_tokens": 43,
+      "header_B_tokens": 50,
+      "header_C_tokens": 61,
+      "footer_A_tokens": 40,
+      "footer_B_tokens": 42,
+      "footer_C_tokens": 38,
+      "full_prompt_A_tokens": 4025,
+      "full_prompt_B_tokens": 4034,
+      "full_prompt_C_tokens": 4041,
+      "delta_B_minus_A_exact": 9,
+      "delta_C_minus_A_exact": 16
+    }
+  ],
+  "task4_overflow_across_540_existing_prompts": {
+    "ALL": {
+      "n": 540,
+      "b_exceeds_target": 240,
+      "c_exceeds_target": 465,
+      "b_exceeds_ctx": 0,
+      "c_exceeds_ctx": 0
+    },
+    "bn": {
+      "n": 180,
+      "b_exceeds_target": 0,
+      "c_exceeds_target": 129,
+      "b_exceeds_ctx": 0,
+      "c_exceeds_ctx": 0
+    },
+    "hi": {
+      "n": 180,
+      "b_exceeds_target": 105,
+      "c_exceeds_target": 171,
+      "b_exceeds_ctx": 0,
+      "c_exceeds_ctx": 0
+    },
+    "ta": {
+      "n": 180,
+      "b_exceeds_target": 135,
+      "c_exceeds_target": 165,
+      "b_exceeds_ctx": 0,
+      "c_exceeds_ctx": 0
+    }
+  },
+  "task5_dev_groups": 10,
+  "task5_val_groups": 8,
+  "task5_val_questions_per_lang": 47
+}

@@ -1,0 +1,15 @@
+level,condition,rope_config,rope_regime,seq_len,n_runs,n_questions,em_mean,em_cluster_sd,em_ci95_low,em_ci95_high,f1_mean,f1_cluster_sd,f1_ci95_low,f1_ci95_high,pred_char_len_mean,pred_word_len_mean,empty_count,empty_pct,malformed_count,malformed_pct,cond_valid_n,cond_valid_em_mean,cond_valid_f1_mean
+condition_overall,track_a_native,native,native_within_training_context,ALL,180,10,0.0,0.0,0.0,0.0,0.091905,0.130571,0.022426,0.172517,46.9,7.64,3,1.67,36,20.0,144,0.0,0.093205
+condition_overall,track_b_native,native,native_within_training_context,ALL,180,10,0.0,0.0,0.0,0.0,0.088316,0.12709,0.022839,0.166795,52.34,8.52,5,2.78,41,22.78,139,0.0,0.096554
+condition_overall,track_b_native_extrapolation,native,unscaled_rope_extrapolation_beyond_training_context,ALL,180,10,0.0,0.0,0.0,0.0,0.002117,0.003496,0.0,0.004318,98.69,17.15,10,5.56,108,60.0,72,0.0,0.002137
+condition_overall,track_b_scaled,yarn_scale2,yarn_scale2_scaled,ALL,360,10,0.002778,0.008784,0.0,0.008333,0.052075,0.066107,0.018865,0.092622,60.19,10.26,17,4.72,115,31.94,245,0.004082,0.066301
+condition_by_seq_len,track_a_native,native,native_within_training_context,4096,90,10,0.0,0.0,0.0,0.0,0.11085,0.153932,0.029298,0.206277,50.78,7.87,0,0.0,17,18.89,73,0.0,0.108096
+condition_by_seq_len,track_a_native,native,native_within_training_context,8192,90,10,0.0,0.0,0.0,0.0,0.072959,0.12256,0.013668,0.149584,43.02,7.41,3,3.33,19,21.11,71,0.0,0.077894
+condition_by_seq_len,track_b_native,native,native_within_training_context,4096,90,10,0.0,0.0,0.0,0.0,0.095963,0.126412,0.030051,0.174126,57.71,8.87,1,1.11,20,22.22,70,0.0,0.106059
+condition_by_seq_len,track_b_native,native,native_within_training_context,8192,90,10,0.0,0.0,0.0,0.0,0.080668,0.131699,0.013441,0.161602,46.97,8.18,4,4.44,21,23.33,69,0.0,0.086911
+condition_by_seq_len,track_b_native_extrapolation,native,unscaled_rope_extrapolation_beyond_training_context,12288,90,10,0.0,0.0,0.0,0.0,0.001058,0.003346,0.0,0.003175,51.58,5.43,10,11.11,23,25.56,67,0.0,0.0
+condition_by_seq_len,track_b_native_extrapolation,native,unscaled_rope_extrapolation_beyond_training_context,16384,90,10,0.0,0.0,0.0,0.0,0.003176,0.006721,0.0,0.00782,145.8,28.87,0,0.0,85,94.44,5,0.0,0.030769
+condition_by_seq_len,track_b_scaled,yarn_scale2,yarn_scale2_scaled,4096,90,10,0.0,0.0,0.0,0.0,0.098559,0.106606,0.041059,0.163737,37.03,5.94,2,2.22,13,14.44,77,0.0,0.107075
+condition_by_seq_len,track_b_scaled,yarn_scale2,yarn_scale2_scaled,8192,90,10,0.0,0.0,0.0,0.0,0.076723,0.138238,0.008996,0.16372,47.31,7.56,9,10.0,26,28.89,64,0.0,0.099138
+condition_by_seq_len,track_b_scaled,yarn_scale2,yarn_scale2_scaled,12288,90,10,0.0,0.0,0.0,0.0,0.015697,0.020109,0.004882,0.028092,75.87,11.92,1,1.11,31,34.44,59,0.0,0.011085
+condition_by_seq_len,track_b_scaled,yarn_scale2,yarn_scale2_scaled,16384,90,10,0.011111,0.035136,0.0,0.033333,0.017322,0.034502,0.00263,0.039544,80.53,15.63,5,5.56,45,50.0,45,0.022222,0.022222

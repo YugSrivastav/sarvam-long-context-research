@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430" width="980" height="430" role="img" aria-labelledby="wf-title wf-desc">
+  <title id="wf-title">Sarvam-1 Long-Context Research Workflow</title>
+  <desc id="wf-desc">End-to-end experimental workflow: Dataset, Audits, Prompt Generator, Token Validation, llama.cpp, Answer Extraction, Evaluation, and Statistical Analysis.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <style>
+      .title { font: 700 16px ui-sans-serif, -apple-system, Segoe UI, Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .sub { font: 400 12px ui-sans-serif, -apple-system, Segoe UI, Helvetica, Arial, sans-serif; fill: #475569; }
+      .box-title { font: 700 12.5px ui-sans-serif, -apple-system, Segoe UI, Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .box-body { font: 400 11px ui-sans-serif, -apple-system, Segoe UI, Helvetica, Arial, sans-serif; fill: #334155; }
+      .tag { font: 600 10px ui-sans-serif, -apple-system, Segoe UI, Helvetica, Arial, sans-serif; }
+      .edge { stroke: #475569; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="980" height="430" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="28" y="34" class="title">End-to-End Research Workflow</text>
+  <text x="28" y="54" class="sub">Dataset ingestion through frozen C-7 execution and post-run evaluation (held-out scoring locked until inference completes)</text>
+
+  <!-- Row 1: Dataset -> Audits -> Prompt Generator -> Token Validation -->
+  <rect x="28" y="82" width="210" height="106" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+  <rect x="40" y="92" width="76" height="18" rx="4" fill="#dcfce7"/>
+  <text x="46" y="104" class="tag" fill="#166534">COMPLETED</text>
+  <text x="40" y="126" class="box-title">1. Dataset</text>
+  <text x="40" y="145" class="box-body">XQuAD-IN (dev, train, test)</text>
+  <text x="40" y="161" class="box-body">across 10 Indic languages,</text>
+  <text x="40" y="177" class="box-body">Dakshina Wikipedia pools</text>
+
+  <line x1="238" y1="135" x2="268" y2="135" class="edge"/>
+
+  <rect x="268" y="82" width="210" height="106" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+  <rect x="280" y="92" width="76" height="18" rx="4" fill="#dcfce7"/>
+  <text x="286" y="104" class="tag" fill="#166534">COMPLETED</text>
+  <text x="280" y="126" class="box-title">2. Audits</text>
+  <text x="280" y="145" class="box-body">Zero dev/test overlap,</text>
+  <text x="280" y="161" class="box-body">cross-lang answer filter,</text>
+  <text x="280" y="177" class="box-body">210-group pool capacity</text>
+
+  <line x1="478" y1="135" x2="508" y2="135" class="edge"/>
+
+  <rect x="508" y="82" width="210" height="106" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+  <rect x="520" y="92" width="76" height="18" rx="4" fill="#dcfce7"/>
+  <text x="526" y="104" class="tag" fill="#166534">COMPLETED</text>
+  <text x="520" y="126" class="box-title">3. Prompt Generator</text>
+  <text x="520" y="145" class="box-body">Pilot-900, ablation_v3 (B),</text>
+  <text x="520" y="161" class="box-body">reserved val (258), and</text>
+  <text x="520" y="177" class="box-body">6,300 C-7 prompts (10/50/90%)</text>
+
+  <line x1="718" y1="135" x2="748" y2="135" class="edge"/>
+
+  <rect x="748" y="82" width="204" height="106" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+  <rect x="760" y="92" width="76" height="18" rx="4" fill="#dcfce7"/>
+  <text x="766" y="104" class="tag" fill="#166534">COMPLETED</text>
+  <text x="760" y="126" class="box-title">4. Token Validation</text>
+  <text x="760" y="145" class="box-body">Live llama-tokenize parity,</text>
+  <text x="760" y="161" class="box-body">64-tok reserve, BOS=1,</text>
+  <text x="760" y="177" class="box-body">2,700 Native/YaRN hashes</text>
+
+  <!-- Connector down -->
+  <path d="M 850 188 L 850 220 L 133 220 L 133 246" class="edge"/>
+
+  <!-- Row 2: llama.cpp -> Answer Extraction -> Evaluation -> Statistical Analysis -->
+  <rect x="28" y="246" width="210" height="114" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.0"/>
+  <rect x="40" y="256" width="84" height="18" rx="4" fill="#dbeafe"/>
+  <text x="46" y="268" class="tag" fill="#1e40af">IN PROGRESS</text>
+  <text x="40" y="290" class="box-title">5. llama.cpp</text>
+  <text x="40" y="309" class="box-body">Dev phases done; C-7 6,300</text>
+  <text x="40" y="325" class="box-body">running CPU-only (Q4_K_M)</text>
+  <text x="40" y="341" class="box-body">Native vs YaRN, concurrency=1</text>
+
+  <line x1="238" y1="303" x2="268" y2="303" class="edge"/>
+
+  <rect x="268" y="246" width="210" height="114" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <rect x="280" y="256" width="96" height="18" rx="4" fill="#f1f5f9"/>
+  <text x="286" y="268" class="tag" fill="#475569">DEV / LOCKED</text>
+  <text x="280" y="290" class="box-title">6. Answer Extraction</text>
+  <text x="280" y="309" class="box-body">Deterministic v1/v2 (dev)</text>
+  <text x="280" y="325" class="box-body">and 10-lang v3 span parser</text>
+  <text x="280" y="341" class="box-body">(locked for held-out C-7)</text>
+
+  <line x1="478" y1="303" x2="508" y2="303" class="edge"/>
+
+  <rect x="508" y="246" width="210" height="114" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <rect x="520" y="256" width="96" height="18" rx="4" fill="#f1f5f9"/>
+  <text x="526" y="268" class="tag" fill="#475569">DEV / LOCKED</text>
+  <text x="520" y="290" class="box-title">7. Evaluation</text>
+  <text x="520" y="309" class="box-body">NFC EM, whitespace F1,</text>
+  <text x="520" y="325" class="box-body">source-allowlist compliance,</text>
+  <text x="520" y="341" class="box-body">loop &amp; stability telemetry</text>
+
+  <line x1="718" y1="303" x2="748" y2="303" class="edge"/>
+
+  <rect x="748" y="246" width="204" height="114" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <rect x="760" y="256" width="96" height="18" rx="4" fill="#f1f5f9"/>
+  <text x="766" y="268" class="tag" fill="#475569">DEV / LOCKED</text>
+  <text x="760" y="290" class="box-title">8. Statistical Analysis</text>
+  <text x="760" y="309" class="box-body">10,000-rep clustered CIs,</text>
+  <text x="760" y="325" class="box-body">paired Native/YaRN tests,</text>
+  <text x="760" y="341" class="box-body">G=30 passage-group unit</text>
+
+  <text x="28" y="400" class="sub">Note: Stages 6-8 are complete for development experiments (Pilot-900, ablation_v3, reserved validation) and locked for final C-7 runs until Stage 5 finishes.</text>
+</svg>

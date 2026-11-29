@@ -1,0 +1,32 @@
+{
+  "created_utc": "2026-11-28T21:31:08.261226+00:00",
+  "selection_seed": 20261129,
+  "test_inference_executed": false,
+  "xquad_in_test_untouched_count": 10,
+  "outputs": {
+    "results/analysis/final_test_design/alternative_nested_sample_20_30_40_all10substr.csv": {
+      "sha256": "7d3b6e8664a30137f3b4b9a2fb17822bf9e13729156ca7833e7f83aec909a7f6",
+      "bytes": 10811
+    },
+    "results/analysis/final_test_design/final_test_evaluation_protocol_and_feasibility_report.md": {
+      "sha256": "382fbe752ed8d8e54583a5b3e40ea16c9507d8f57afb6b029983c2f4da3d9fc5",
+      "bytes": 21834
+    },
+    "results/analysis/final_test_design/matrix_cost_comparison.csv": {
+      "sha256": "1b4b519aed1f577c7a4d59ae008f5a4fcab22c73a0f6cf4f33b0edd420b493d6",
+      "bytes": 3474
+    },
+    "results/analysis/final_test_design/passage_groups_240_inventory.csv": {
+      "sha256": "a6f85d7a58679f2944468d31086c996cd5acb39e694cffeea50476d6ee31d0d6",
+      "bytes": 59240
+    },
+    "results/analysis/final_test_design/proposed_nested_sample_20_30_40_all240.csv": {
+      "sha256": "b1f0e9002b41b416f0209ac8c3682af9d9d56a9e1ccf85532a70a8e1cd38e980",
+      "bytes": 10502
+    },
+    "results/analysis/final_test_design/sample_size_comparison.csv": {
+      "sha256": "66f8aff63be0cc3e6eaf07098c5dfa4dc8b1f92506994cf2c555408ff2882a67",
+      "bytes": 868
+    }
+  }
+}

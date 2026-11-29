@@ -1,0 +1,14 @@
+artifact,language,path,bytes,sha256
+dakshina_dataset_v1.0.tar,all_12,data/raw/dakshina/dakshina_dataset_v1.0.tar,2008340480,83530bec211893d9df429298f42e63c350c25ad56f9f5172f85edb0575ee5b03
+bn.wiki-filt.train.text.sorted.tsv.gz,Bengali,data/raw/dakshina/bn/native_script_wikipedia/bn.wiki-filt.train.text.sorted.tsv.gz,52729583,55d9a0ea62c571e0cbc49aa8bc36b4956b5dcf5a27bf15ff216d9fdd26dae234
+bn.wiki-filt.train.info.sorted.tsv.gz,Bengali,data/raw/dakshina/bn/native_script_wikipedia/bn.wiki-filt.train.info.sorted.tsv.gz,12889553,c21f4ca3fdd3dd89ab702056c97b76df553bd06215f831ab066293c92d50530a
+bn.wiki-filt.valid.info.sorted.tsv.gz,Bengali,data/raw/dakshina/bn/native_script_wikipedia/bn.wiki-filt.valid.info.sorted.tsv.gz,391604,af8a450fba2f9491a66b7672168bdfa556c325cc90ef056efff14164de79db8a
+bn.wiki-full.urls.tsv.gz,Bengali,data/raw/dakshina/bn/native_script_wikipedia/bn.wiki-full.urls.tsv.gz,12928018,7eb408725ff031753fb5f110ed6fd9a8fc5fb9eadb784c1b3a0fa0f6236137fa
+hi.wiki-filt.train.text.sorted.tsv.gz,Hindi,data/raw/dakshina/hi/native_script_wikipedia/hi.wiki-filt.train.text.sorted.tsv.gz,66886834,8267f20c674b7d34ee3e0378b26e33c6da947b2294322aa3f0c2590461a91e64
+hi.wiki-filt.train.info.sorted.tsv.gz,Hindi,data/raw/dakshina/hi/native_script_wikipedia/hi.wiki-filt.train.info.sorted.tsv.gz,15218020,6755fa99fb408e094c40082f94a5dcd4037b81c356c7131f7103573e25cbf487
+hi.wiki-filt.valid.info.sorted.tsv.gz,Hindi,data/raw/dakshina/hi/native_script_wikipedia/hi.wiki-filt.valid.info.sorted.tsv.gz,352494,e8c44c5ef76e6159c5e1aa97fbd24c929f758d265d9e502990aacec4845ddd94
+hi.wiki-full.urls.tsv.gz,Hindi,data/raw/dakshina/hi/native_script_wikipedia/hi.wiki-full.urls.tsv.gz,9704260,3d6031607253f3f1553aceb51d4a2312dd5570fc6a3cb1716a133a877ef8516d
+ta.wiki-filt.train.text.sorted.tsv.gz,Tamil,data/raw/dakshina/ta/native_script_wikipedia/ta.wiki-filt.train.text.sorted.tsv.gz,68847884,1d9685752522666d1b14677dd8b214cc1af0a7b9f1e4a1d866fbc38753c86128
+ta.wiki-filt.train.info.sorted.tsv.gz,Tamil,data/raw/dakshina/ta/native_script_wikipedia/ta.wiki-filt.train.info.sorted.tsv.gz,18366031,7d96560fb8cbd2f2714f01278c719898bc3d56e7dc9009d5e3749bde7a01cbcd
+ta.wiki-filt.valid.info.sorted.tsv.gz,Tamil,data/raw/dakshina/ta/native_script_wikipedia/ta.wiki-filt.valid.info.sorted.tsv.gz,429091,754d603170bd5c15a87e4e681826a800ebd1c9462ec0ee5b5a1137fc9870cf50
+ta.wiki-full.urls.tsv.gz,Tamil,data/raw/dakshina/ta/native_script_wikipedia/ta.wiki-full.urls.tsv.gz,8745465,3abcb079c30ad99d9159a7b43ffac063ed015ce5dc6fc5914c495bc1df52aad8

@@ -1,0 +1,167 @@
+{
+  "schema_version": "sarvam1_ablation_v3_hashes",
+  "supersedes": "results/ablation_v2/prompt_variants_v2.jsonl (preserved untouched)",
+  "model": {
+    "hf_repo": "bartowski/sarvam-1-GGUF",
+    "filename": "sarvam-1-Q4_K_M.gguf",
+    "gguf_sha256": "608cf36dc3f79d608a6d4f7c41c81e663bd919c44ac2d61af4029a0c2322c937",
+    "size_bytes": 1547736928
+  },
+  "inference_config_v2_internal_sha256": "81731acfdd41953003d8254aa5b1530351c245cd226aad4ed0fb5064109a2652",
+  "ablation_v3_summary": {
+    "total_prompts": 270,
+    "shared_context_triples": 90,
+    "contaminated_distractor_occurrences": 0,
+    "repeated_doc_occurrences": 0,
+    "budget_violations": 0,
+    "bos_violations": 0,
+    "lang_budget_stats": {
+      "bn": {
+        "n_contexts": 30,
+        "B_minus_A_min_max": [
+          0,
+          0
+        ],
+        "C_minus_A_min_max": [
+          56,
+          56
+        ],
+        "C_minus_B_min_max": [
+          56,
+          56
+        ],
+        "headroom_min_max": [
+          0,
+          29
+        ]
+      },
+      "hi": {
+        "n_contexts": 30,
+        "B_minus_A_min_max": [
+          7,
+          7
+        ],
+        "C_minus_A_min_max": [
+          60,
+          60
+        ],
+        "C_minus_B_min_max": [
+          53,
+          53
+        ],
+        "headroom_min_max": [
+          0,
+          45
+        ]
+      },
+      "ta": {
+        "n_contexts": 30,
+        "B_minus_A_min_max": [
+          10,
+          10
+        ],
+        "C_minus_A_min_max": [
+          62,
+          62
+        ],
+        "C_minus_B_min_max": [
+          52,
+          52
+        ],
+        "headroom_min_max": [
+          0,
+          39
+        ]
+      }
+    },
+    "seq_budget_stats": {
+      "4096": {
+        "tokens_A_mean": 3966.87,
+        "tokens_B_mean": 3972.53,
+        "tokens_C_mean": 4026.2,
+        "pos_pct_min_mean_max": [
+          46.2,
+          49.88,
+          55.28
+        ]
+      },
+      "8192": {
+        "tokens_A_mean": 8061.9,
+        "tokens_B_mean": 8067.57,
+        "tokens_C_mean": 8121.23,
+        "pos_pct_min_mean_max": [
+          47.72,
+          50.1,
+          52.57
+        ]
+      },
+      "16384": {
+        "tokens_A_mean": 16251.07,
+        "tokens_B_mean": 16256.73,
+        "tokens_C_mean": 16310.4,
+        "pos_pct_min_mean_max": [
+          48.61,
+          50.03,
+          51.87
+        ]
+      }
+    },
+    "ablation_v2_untouched_verified": true
+  },
+  "scripts_and_frozen_specs": {
+    "src/answer_extraction_v2.py": {
+      "sha256": "46ea1a5d13af9c504ee6dd5626df698a2743d330422c302c5118c947e595e5ba",
+      "bytes": 7987
+    },
+    "src/build_ablation_prompts_v2.py": {
+      "sha256": "e828f9b5daa1fea8c035ffb6b7415456614156ef743e5df6f31c9bca7200a2f1",
+      "bytes": 25321
+    },
+    "src/build_ablation_prompts_v3.py": {
+      "sha256": "76c405376cfdcac910a255647e51c9ec920707afc0ce7689c3e41186447ff3b1",
+      "bytes": 16537
+    },
+    "src/verify_ablation_preflight_v3.py": {
+      "sha256": "e5e7f9c906a0344e04da8d8e3e5c6c144fadb8136b31bfe02c6b6cc341f4272b",
+      "bytes": 10060
+    },
+    "results/ablation_v2/extraction_protocol_v2.md": {
+      "sha256": "7c672a882fa770b31a136f3440d2c8935a36ab1be6838f442f940c068166101e",
+      "bytes": 5039
+    },
+    "results/ablation_v2/evaluation_criteria_v2.md": {
+      "sha256": "6385ce6de5262ac049a24f0926f03f7ecded6f3839a9dcceb1526f1021d0f26d",
+      "bytes": 7493
+    },
+    "results/inference/frozen_inference_config_v2.json": {
+      "sha256": "e964ea1497b6360fc531297c6b27f74abe4ccd2b22f91f9c286f55a708605494",
+      "bytes": 4732
+    }
+  },
+  "ablation_v3_deliverables": {
+    "results/ablation_v3/ablation_270_manifest_v3.csv": {
+      "sha256": "b1f26dfee5bed4e8d74ff2426beecad3eefa7e2c6156709c72bf3963d3deb502",
+      "bytes": 421438
+    },
+    "results/ablation_v3/ablation_validation_report_v3.md": {
+      "sha256": "44e06505e089ac0bf0e75278cfdaec1e7ff1536ec4c2a486b8318eadf1c68589",
+      "bytes": 6088
+    },
+    "results/ablation_v3/independent_translation_validation_review_v3.md": {
+      "sha256": "a7e4f529f753d54a0d999a98ae671e4ec034a2e78bb164986ce6a0b14397c79a",
+      "bytes": 6556
+    },
+    "results/ablation_v3/prompt_translation_review_v3.md": {
+      "sha256": "a07554cdadf34f054060c93314c2b44ebb1926e03a884c41d27969c5cf854837",
+      "bytes": 7410
+    },
+    "results/ablation_v3/prompt_variants_v3.jsonl": {
+      "sha256": "12b5b4f6b07e713941f2293f8717e1030d96db1fc8f44cbc517b4e9389f493eb",
+      "bytes": 23233732
+    },
+    "results/ablation_v3/token_budget_comparison_v3.csv": {
+      "sha256": "d995c04b814795758e05048303df086bf49205cbbc8235b071a09a82b6938cf8",
+      "bytes": 21795
+    }
+  }
+}

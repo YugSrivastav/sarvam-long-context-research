@@ -1,0 +1,56 @@
+cff-version: 1.2.0
+title: "Evaluating and Extending the Effective Long-Context Capacity of Sarvam-1 Across Indic Languages"
+message: "If you use original code or documentation from this repository, please cite this project alongside Sarvam-1, IndicGenBench (XQuAD-IN), and Dakshina."
+type: software
+license: MIT
+authors:
+  - family-names: Srivastav
+    given-names: Yug
+repository-code: "https://github.com/YugSrivastav/sarvam-long-context-research"
+keywords:
+  - sarvam-1
+  - long-context
+  - rope-scaling
+  - yarn
+  - indic-languages
+  - xquad-in
+  - llama-cpp
+references:
+  - type: article
+    title: "IndicGenBench: A Multilingual Benchmark to Evaluate Generation Capabilities of LLMs on Indic Languages"
+    authors:
+      - family-names: Singh
+        given-names: Harman
+      - family-names: Gupta
+        given-names: Nitish
+      - family-names: Bharadwaj
+        given-names: Shikhar
+      - family-names: Tewari
+        given-names: Dinesh
+      - family-names: Talukdar
+        given-names: Partha
+    year: 2024
+    identifiers:
+      - type: other
+        value: "arXiv:2404.16816"
+  - type: conference-paper
+    title: "Processing South Asian Languages Written in the Latin Script: the Dakshina Dataset"
+    authors:
+      - family-names: Roark
+        given-names: Brian
+      - family-names: Wolf-Sonkin
+        given-names: Lawrence
+      - family-names: Kirov
+        given-names: Christo
+      - family-names: Mielke
+        given-names: Sabrina J.
+      - family-names: Johny
+        given-names: Cibu
+      - family-names: Demirsahin
+        given-names: Isin
+      - family-names: Hall
+        given-names: Keith B.
+    year: 2020
+    collection-title: "Proceedings of the Twelfth Language Resources and Evaluation Conference"
+    pages: 2413-2421
+    url: "https://www.aclweb.org/anthology/2020.lrec-1.294"

@@ -1,0 +1,11 @@
+language,examples,answer_start_missing,raw_match,whitespace_normalized_match,unmatched
+Bengali,111,111,84,84,27
+Gujarati,111,111,83,83,28
+Hindi,111,111,82,83,28
+Kannada,111,111,99,99,12
+Malayalam,111,111,53,53,58
+Marathi,111,111,92,94,17
+Odia,111,111,83,84,27
+Punjabi,111,111,88,89,22
+Tamil,111,111,71,71,40
+Telugu,110,110,66,66,44
