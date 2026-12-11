@@ -44,27 +44,27 @@ Prompt builders assemble multi-document contexts formatted as `[Document <id>]\n
 
 All inference runs invoke external Windows CPU binary `llama-completion.exe` (`build 10034 (505b1ed15)`, Clang `20.1.8`, `-ngl 0 -fit off`) from WSL2 Python runners under fixed greedy decoding (`temperature=0.0`, `top_k=0`, `top_p=1.0`, `n_predict=64`, `seed=20261125`, `threads=8`, `batch_size=2048`, `ubatch_size=512`).
 
-| Runner | Scope | Concurrency Safeguards | Status |
+| Runner | Scope | Concurrency Checks | Status |
 | :--- | :--- | :--- | :--- |
 | [run_sarvam_inference.py](../src/run_sarvam_inference.py) | Shared config builder + `Pilot-900` | Sequential loop + runtime RoPE parser | Completed |
 | [run_ablation_v3_inference.py](../src/run_ablation_v3_inference.py) | 270-run Variant A/B/C ablation | Schedule order + prompt hash assertions | Completed |
 | [run_ablation_v3_validation.py](../src/run_ablation_v3_validation.py) | 258-run reserved 8-group validation | Append-only JSONL + RoPE verification | Completed |
-| [run_final_test_6300.py](../src/run_final_test_6300.py) | 6,300-run ten-language `C-7` matrix | Byte-offset index, `fcntl` + `tasklist` locks, `fsync` | Running (`1` process) |
+| [run_final_test_6300.py](../src/run_final_test_6300.py) | 6,300-run ten-language `C-7` matrix | Byte-offset index, `fcntl` + `tasklist` locks, `fsync` | Running (`4,099 / 6,300`, `1` process) |
 
-Every inference runner parses runtime `stderr` to verify allocated context cells (`n_ctx == kv_cache_cells == seq_len`), `freq_base == 10000.0`, `freq_scale` (`1.0` for `native`, `0.5` for `yarn_scale2`), and exact prompt token counts (`prompt_eval_tokens == expected_llama_cpp_prompt_tokens`). Post-run verifiers ([validate_ablation_v3_completion.py](../src/validate_ablation_v3_completion.py), [validate_final_test_6300_completion.py](../src/validate_final_test_6300_completion.py)) check completeness and quarantine any duplicate or errored lines without mutating `raw_generations.jsonl`.
+Every inference runner parses runtime `stderr` to verify allocated context cells (`n_ctx == kv_cache_cells == seq_len`), `freq_base == 10000.0`, `freq_scale` (`1.0` for `native`, `0.5` for `yarn_scale2`), and exact prompt token counts (`prompt_eval_tokens == expected_llama_cpp_prompt_tokens`). Read-only campaign status is tracked in [check_final_test_progress.py](../src/check_final_test_progress.py). Post-run verifiers ([validate_ablation_v3_completion.py](../src/validate_ablation_v3_completion.py), [validate_final_test_6300_completion.py](../src/validate_final_test_6300_completion.py)) check completeness and quarantine any duplicate or errored lines without mutating `raw_generations.jsonl`.
 
 ### 5. Answer Extraction, Compliance, and Statistical Analysis
 
 Deterministic extraction, normalization, script-aware language compliance, and question/passage-group clustered bootstrap evaluation live in separate versioned modules so earlier frozen reports remain reproducible:
 
 - Extraction: [answer_extraction.py](../src/answer_extraction.py) (`v1`, `Pilot-900`), [answer_extraction_v2.py](../src/answer_extraction_v2.py) (`v2`, `ablation_v3` & validation), and [answer_extraction_v3_multilingual.py](../src/answer_extraction_v3_multilingual.py) (`v3`, all 10 scripts + English, handling leading `[/INST]` markers, localized answer labels, downstream synthetic document truncation, and repetitive-loop detection).
-- Normalization and accuracy: [scoring_metrics.py](../src/scoring_metrics.py) implements `normalize_answer` (`NFC` -> `.casefold()` -> strip Unicode `P*` punctuation while keeping Indic `L*`, `M*`, `N*` characters -> collapse whitespace) for Exact Match and whitespace-token F1.
+- Normalization and accuracy: [scoring_metrics.py](../src/scoring_metrics.py) implements `normalize_answer` (`NFC` -> `.casefold()` -> strip Unicode `P*` punctuation while keeping Indic `L*`, `M*`, `N*` characters -> collapse whitespace) for Exact Match and whitespace-token F1 (tested in [test_scoring_metrics.py](../src/test_scoring_metrics.py)).
 - Language compliance: [language_compliance_v2.py](../src/language_compliance_v2.py) (`bn`, `hi`, `ta`) and [language_compliance_v3_10lang.py](../src/language_compliance_v3_10lang.py) (`10` scripts) build per-example allowlists of digits, Roman numerals, scientific units, and source ASCII tokens, explicitly separating Devanagari shared-script uncertainty (`hi` vs `mr`) from script identity.
-- Statistical analysis: [analyze_pilot_900.py](../src/analyze_pilot_900.py), [analyze_ablation_v3.py](../src/analyze_ablation_v3.py), and [analyze_ablation_v3_validation.py](../src/analyze_ablation_v3_validation.py) compute cluster-level means and paired bootstrap confidence intervals (`10,000` replicates, `seed=20261125`).
+- Statistical analysis: [analyze_pilot_900.py](../src/analyze_pilot_900.py), [analyze_ablation_v3.py](../src/analyze_ablation_v3.py), and [analyze_ablation_v3_validation.py](../src/analyze_ablation_v3_validation.py) compute cluster-level means and paired bootstrap confidence intervals (`10,000` replicates, `seed=20261125`). The corresponding `C-7` analysis script (`src/analyze_final_test_6300.py`) will be written after all `6,300` runs pass post-run validation.
 
 ## Frozen Configuration and Manifest Relationships
 
-The inference pipeline binds source prompts to execution records via cryptographic SHA-256 links across three artifact families:
+The inference pipeline binds source prompts to execution records via SHA-256 hashes across three artifact families:
 
 | Frozen Artifact | Governs | Verified Binding |
 | :--- | :--- | :--- |

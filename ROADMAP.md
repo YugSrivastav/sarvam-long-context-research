@@ -11,12 +11,13 @@
 
 ## In Progress
 
-- Sequential CPU-only inference for the 6,300-run ten-language held-out `C-7` matrix via [run_final_test_6300.py](./src/run_final_test_6300.py) (`results/inference/final_test_6300/`, gitignored).
+- Sequential CPU inference for the 6,300-run ten-language held-out `C-7` matrix via [run_final_test_6300.py](./src/run_final_test_6300.py) (`4,099 / 6,300` runs checkpointed with `0` errors as of `2026-12-11`; ~`121.3` hours remaining per [check_final_test_progress.py](./src/check_final_test_progress.py); raw outputs in `results/inference/final_test_6300/`, gitignored).
 
 ## Planned
 
-- Post-inference runtime verification (`6,300` unique completions, hash parity, RoPE telemetry, quarantine audit) via [validate_final_test_6300_completion.py](./src/validate_final_test_6300_completion.py).
-- Multilingual Extraction Protocol v3 and 10-language compliance scoring across all `6,300` held-out runs.
-- Passage-group clustered paired statistical analysis (`G = 30`, `2,700` paired `Native` vs `YaRN` contrasts, position curves across `10%`, `50%`, `90%`).
-- Cross-script parity audit, literature novelty assessment, and research-paper preparation based strictly on verified `C-7` results.
-- Post-campaign source directory reorganization into `src/`, `tests/`, and sanitized `configs/` as outlined in [docs/file-index.md](./docs/file-index.md).
+- Finish the remaining `2,201` inference runs cleanly without altering any prompt, RoPE setting, or concurrency limit (`concurrency = 1`).
+- Run post-inference verification (`6,300` unique completions, hash parity, RoPE `freq_scale` logs, quarantine checks) via [validate_final_test_6300_completion.py](./src/validate_final_test_6300_completion.py).
+- Write `src/analyze_final_test_6300.py` to run frozen Extraction Protocol v3 ([answer_extraction_v3_multilingual.py](./src/answer_extraction_v3_multilingual.py)), [scoring_metrics.py](./src/scoring_metrics.py), and 10-language compliance ([language_compliance_v3_10lang.py](./src/language_compliance_v3_10lang.py)) across all `6,300` completions.
+- Run passage-group clustered bootstrap statistics (`G = 30`, `2,700` paired `Native` vs `YaRN` contrasts, context-decay curves from `4K` to `16K`, position curves across `10%`, `50%`, `90%`, and subgroup checks for exact-substring and valid-only spans).
+- Run a cross-script parity breakdown across all 10 scripts (`bn`, `gu`, `hi`, `kn`, `ml`, `mr`, `or`, `pa`, `ta`, `te`), verify Devanagari ambiguity handling (`hi` vs `mr`), and draft the paper from verified `C-7` outputs.
+- Clean up the post-campaign workspace layout (`tests/`, `src/` grouping, and relative report paths in `validate_final_test_6300.py`) as outlined in [docs/file-index.md](./docs/file-index.md).

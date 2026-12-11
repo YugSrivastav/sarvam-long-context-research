@@ -1,6 +1,6 @@
 # Preliminary Development Findings
 
-All findings summarized below originate strictly from completed development experiments on XQuAD-IN `dev` and clean Dakshina distractors (`bn`, `hi`, `ta`). The held-out ten-language `C-7` test evaluation (`6,300` runs) is currently executing, so no test accuracy results or cross-10-language conclusions exist.
+All findings summarized below come from completed development experiments on XQuAD-IN `dev` and clean Dakshina distractors (`bn`, `hi`, `ta`). The held-out ten-language `C-7` test evaluation (`6,300` runs) is still running (`4,099 / 6,300` completed as of `2026-12-11`), so no test accuracy results or cross-10-language conclusions exist yet.
 
 ## Experiment Summary
 

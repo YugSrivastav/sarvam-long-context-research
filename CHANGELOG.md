@@ -4,6 +4,9 @@ All notable research and software milestones in this repository are recorded chr
 
 ## Unreleased (Active Campaign)
 
+- Checkpointed `4,099 / 6,300` (`65.06%`, `0` errors) held-out `C-7` runs as of `2026-12-11` (`~121.3` hours remaining at current CPU throughput).
+- Added unit tests for normalized EM/F1 ([test_scoring_metrics.py](./src/test_scoring_metrics.py)) and a read-only runtime progress reporter ([check_final_test_progress.py](./src/check_final_test_progress.py)).
+- Updated project roadmap, limitations, and technical docs with remaining post-inference steps and plain prose style cleanup.
 - Launched sequential single-runner inference for the 6,300-run ten-language `C-7` evaluation (`4096_native`, `8192_native`, `8192_yarn_scale2`, `12288_native`, `12288_yarn_scale2`, `16384_native`, `16384_yarn_scale2`) in [run_final_test_6300.py](./src/run_final_test_6300.py).
 
 ## 2026-11-29

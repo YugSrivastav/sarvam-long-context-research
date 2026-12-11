@@ -1,6 +1,6 @@
 # Evaluating and Extending the Effective Long-Context Capacity of Sarvam-1 Across Indic Languages
 
-Independent empirical research repository evaluating context-grounded question answering on `sarvamai/sarvam-1` across ten Indic languages (`bn`, `gu`, `hi`, `kn`, `ml`, `mr`, `or`, `pa`, `ta`, `te`), context lengths (`4,096` to `16,384` tokens), and evidence placements (`10%`, `50%`, `90%`). The project tests whether inference-time RoPE scaling (`YaRN scale=2.0`) extends reliably usable context beyond Sarvam-1's native `8,192`-token pretraining limit without degrading native-range performance.
+Empirical study measuring context-grounded question answering on `sarvamai/sarvam-1` across ten Indic languages (`bn`, `gu`, `hi`, `kn`, `ml`, `mr`, `or`, `pa`, `ta`, `te`), context lengths (`4,096` to `16,384` tokens), and evidence placements (`10%`, `50%`, `90%`). The project tests whether inference-time RoPE scaling (`YaRN scale=2.0`) extends usable context beyond Sarvam-1's native `8,192`-token pretraining limit without hurting native-range accuracy.
 
 See [AGENTS.md](./AGENTS.md) for active experiment protections, [ROADMAP.md](./ROADMAP.md) for current milestones, [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) for implementation details, and [docs/file-index.md](./docs/file-index.md) for the script inventory.
 
@@ -8,7 +8,7 @@ See [AGENTS.md](./AGENTS.md) for active experiment protections, [ROADMAP.md](./R
 
 ![Research workflow](./docs/assets/workflow.svg)
 
-Source datasets from XQuAD-IN and Dakshina undergo normalized split-isolation checks, cross-language answer-contamination filtering, and GGUF tokenization parity checks (`llama-tokenize`) preserving a strict `64`-token generation reserve. Deterministic prompt builders place intact evidence passages inside distraction-filled contexts (`[Document <id>]`), run greedy CPU inference via `llama.cpp`, extract spans deterministically without mutating raw outputs, and evaluate Normalized Exact Match, whitespace-token F1, script-aware language compliance, and clustered bootstrap confidence intervals.
+Source datasets from XQuAD-IN and Dakshina undergo normalized split-isolation checks, cross-language answer-contamination filtering, and GGUF tokenization checks (`llama-tokenize`) keeping a `64`-token generation reserve. Prompt builders place intact evidence passages inside distractor contexts (`[Document <id>]`), run greedy CPU inference via `llama.cpp`, extract spans without mutating raw outputs, and score Normalized Exact Match, whitespace-token F1, script-aware language compliance, and clustered bootstrap confidence intervals.
 
 ## Architecture
 
@@ -23,7 +23,8 @@ Verified source modules and supporting artifacts in this repository:
 - [src/build_final_test_6300.py](./src/build_final_test_6300.py): Generates the 6,300-run `C-7` held-out prompt dataset (`3,600` unique contexts verified via `llama-tokenize`, `2,700` paired `Native/YaRN` parity hashes).
 - [src/run_sarvam_inference.py](./src/run_sarvam_inference.py): Frozen greedy CPU inference runner (`seed=20261125`, `n_predict=64`) and `llama.cpp` `stderr` RoPE/KV verifier.
 - [src/run_final_test_6300.py](./src/run_final_test_6300.py): Sequential single-runner byte-offset executor for the 6,300-run `C-7` evaluation (`fcntl` and `tasklist` locks).
-- [src/validate_final_test_6300_completion.py](./src/validate_final_test_6300_completion.py): Post-inference non-scoring runtime verifier checking unique IDs, hash parity, RoPE scales, and quarantine records.
+- [src/check_final_test_progress.py](./src/check_final_test_progress.py): Read-only runtime telemetry and remaining-time reporter for `runs_manifest.csv` (`4,099 / 6,300` runs done as of `2026-12-11`).
+- [src/validate_final_test_6300_completion.py](./src/validate_final_test_6300_completion.py): Post-inference non-scoring verifier checking unique IDs, hash parity, RoPE scales, and quarantine records.
 - [src/answer_extraction_v3_multilingual.py](./src/answer_extraction_v3_multilingual.py): Deterministic Protocol v3 span extractor across all 10 Indic scripts and English (`v1` and `v2` frozen separately).
 - [src/scoring_metrics.py](./src/scoring_metrics.py): Unicode `NFC` + casefold + `P*` punctuation normalization, Exact Match, and whitespace-token F1.
 - [src/language_compliance_v3_10lang.py](./src/language_compliance_v3_10lang.py): Passage-allowlist script compliance scorer separating shared Devanagari uncertainty (`hi` vs `mr`) from script errors.
@@ -56,13 +57,20 @@ Dataset download and split-leakage audits:
 .venv/bin/python src/check_split_leakage.py
 ```
 
-Running offline unit tests (`28` assertions across Extraction v2/v3 and Language Compliance v2/v3):
+Running offline unit tests (`31` test cases across scoring, Extraction v2/v3, and Language Compliance v2/v3):
 
 ```bash
+.venv/bin/python src/test_scoring_metrics.py
 .venv/bin/python src/test_answer_extraction_v2.py
 .venv/bin/python src/test_answer_extraction_v3_multilingual.py
 .venv/bin/python src/test_language_compliance_v2.py
 .venv/bin/python src/test_language_compliance_v3_10lang.py
+```
+
+Check read-only inference campaign progress:
+
+```bash
+.venv/bin/python src/check_final_test_progress.py
 ```
 
 Do not run [src/test_alignment_audit.py](./src/test_alignment_audit.py) as a unit test; it is a dataset alignment audit script that writes [metadata/test_alignment_audit.csv](./metadata/test_alignment_audit.csv). Inspect CLI flags before invoking any inference script (`--help`):
@@ -79,9 +87,17 @@ This is ongoing independent research maintained by one researcher:
 - The 900-run RoPE pilot (`Pilot-900`, `bn/hi/ta`) is complete ([per_condition_metrics.csv](./results/analysis/pilot_900/per_condition_metrics.csv)).
 - The 270-run prompt ablation (`ablation_v3`, Variants `A/B/C`) is complete, selecting localized `Variant B` ([per_variant_summary.csv](./results/analysis/ablation_v3/per_variant_summary.csv)).
 - The 258-run reserved 8-group development validation (`Variant B`) is complete ([validation_summary.csv](./results/inference/ablation_v3_validation/analysis/validation_summary.csv)).
-- The final ten-language, 6,300-run held-out `C-7` evaluation is currently executing sequentially (`concurrency = 1`) via [src/run_final_test_6300.py](./src/run_final_test_6300.py).
+- The final ten-language, 6,300-run held-out `C-7` evaluation is running sequentially (`concurrency = 1`) via [src/run_final_test_6300.py](./src/run_final_test_6300.py): `4,099 / 6,300` runs (`65.06%`, `0` errors) checkpointed as of `2026-12-11`, with ~`121.3` hours (`5.05` days) estimated remaining.
 
-No held-out test scores, final outputs, or conclusions from the `6,300`-run experiment exist or are published prior to completion and post-run validation.
+## What Needs to Be Done Next
+
+1. Finish the remaining `2,201` sequential runs on `C-7` under the frozen CPU configuration.
+2. Run [src/validate_final_test_6300_completion.py](./src/validate_final_test_6300_completion.py) to confirm `6,300` unique completions, `2,700` paired prompt/context hashes, and runtime RoPE settings (`Native` `freq_scale=1.0` vs `YaRN` `freq_scale=0.5`).
+3. Implement `src/analyze_final_test_6300.py` using frozen v3 extraction ([answer_extraction_v3_multilingual.py](./src/answer_extraction_v3_multilingual.py)), [scoring_metrics.py](./src/scoring_metrics.py), and 10-language compliance ([language_compliance_v3_10lang.py](./src/language_compliance_v3_10lang.py)) clustered by the `30` passage groups.
+4. Compute paired `Native` vs `YaRN` contrasts (`8K`, `12K`, `16K`), context-decay curves (`4K -> 16K`), evidence-position curves (`10%`, `50%`, `90%`), per-language breakdowns across all 10 scripts, and subgroup sensitivity tables (valid-only outputs and exact-substring answers).
+5. Clean up historical workspace layout (`tests/` separation and `validate_final_test_6300.py` path cleanup per [docs/file-index.md](./docs/file-index.md)) once `final_test_6300` closes out.
+
+No held-out test scores or conclusions from the `6,300`-run experiment exist or are published before completion and post-run validation.
 
 ## Preliminary Findings
 
@@ -118,4 +134,4 @@ Development findings do not establish that inference-time YaRN restores usable m
 | `google-research-datasets/dakshina` | `CC BY-SA 4.0` with attribution; raw archives excluded from repository |
 | Third-party tools (`llama.cpp`, inspected reference code) | Their respective upstream terms (MIT License) |
 
-MIT licensing applies strictly to original scripts and documentation authored in this repository and does not supersede upstream dataset or model restrictions. Citation details are in [CITATION.cff](./CITATION.cff).
+MIT licensing applies only to original scripts and documentation authored in this repository and does not supersede upstream dataset or model restrictions. Citation details are in [CITATION.cff](./CITATION.cff).

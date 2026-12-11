@@ -17,6 +17,7 @@ This inventory catalogs verified scripts, configurations, and key documentation 
 | File | Purpose | Inputs | Outputs | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | [src/run_final_test_6300.py](../src/run_final_test_6300.py) | Single-runner sequential executor for 6,300 `C-7` runs | `data/generated/final_test_6300/*`, `frozen_inference_config_v2.json` | `results/inference/final_test_6300/raw_generations.jsonl`, logs | `Active` |
+| [src/check_final_test_progress.py](../src/check_final_test_progress.py) | Read-only progress and remaining-time reporter for `C-7` runs | `results/inference/final_test_6300/runs_manifest.csv` | Console summary (`4,099 / 6,300` as of `2026-12-11`) | `Active` (read-only) |
 | [src/run_sarvam_inference.py](../src/run_sarvam_inference.py) | Shared config/RoPE verification and `Pilot-900` inference runner | `data/generated/pilot_tracks/*`, GGUF model | `results/inference/pilot_900/*`, `frozen_inference_config_v2.json` | `Active` (shared helper) |
 | [src/validate_final_test_6300_completion.py](../src/validate_final_test_6300_completion.py) | Non-scoring completion and RoPE telemetry validator | `results/inference/final_test_6300/raw_generations.jsonl`, parity CSV | `runtime_diagnostics_summary.csv`, `completion_report.md` | `Active` (post-run) |
 | [src/answer_extraction.py](../src/answer_extraction.py) | Frozen extraction Protocol v1 (`Pilot-900`) | Raw model answer text, token count | Extracted span and structural flags | `Frozen Protocol` |
@@ -26,6 +27,7 @@ This inventory catalogs verified scripts, configurations, and key documentation 
 | [src/language_compliance_v2.py](../src/language_compliance_v2.py) | Source-entity-preserving compliance scorer (`bn`, `hi`, `ta`) | Extracted span, question, passage, gold | Compliance category and script counts | `Frozen Protocol` |
 | [src/language_compliance_v3_10lang.py](../src/language_compliance_v3_10lang.py) | 10-language compliance & Devanagari ambiguity classifier (`v3`) | Extracted span, lang, question, passage | Compliance and uncertainty labels | `Frozen Protocol` |
 | [src/variant_b_10lang.py](../src/variant_b_10lang.py) | Unified 3-clause Variant B headers/footers across 10 languages | [src/build_ablation_prompts_v2.py](../src/build_ablation_prompts_v2.py) (`bn`, `hi`, `ta`) | `VARIANT_B_10LANG` templates | `Frozen Protocol` |
+| [src/test_scoring_metrics.py](../src/test_scoring_metrics.py) | Unit tests for normalized EM and token F1 (`3` tests) | Synthetic Indic & Latin answers | Unittest pass/fail (`exit 0`) | `Completed Experiment` |
 | [src/test_answer_extraction_v2.py](../src/test_answer_extraction_v2.py) | Unit tests for Extraction Protocol v2 (`10` tests) | Synthetic completions | Unittest pass/fail (`exit 0`) | `Completed Experiment` |
 | [src/test_answer_extraction_v3_multilingual.py](../src/test_answer_extraction_v3_multilingual.py) | Unit tests for 10-language Extraction v3 (`7` tests) | Synthetic multilingual completions | Unittest pass/fail (`exit 0`) | `Completed Experiment` |
 | [src/test_language_compliance_v2.py](../src/test_language_compliance_v2.py) | Unit tests for Language Compliance v2 (`7` tests) | Synthetic answers and passages | Unittest pass/fail (`exit 0`) | `Completed Experiment` |
@@ -96,6 +98,6 @@ No renames or directory moves should occur until [src/run_final_test_6300.py](..
 | `src/test_alignment_audit.py` | Rename to `src/data/audit_xquad_test_alignment.py` | Prevents `pytest` discovery from executing a dataset audit script that writes CSVs |
 | `src/build_long_context_dataset.backup.py` | Remove or move to `src/archive/` | Redundant backup superseded by [src/generate_long_context_datasets.py](../src/generate_long_context_datasets.py) |
 | `src/build_long_context_dataset.py` | Move to `src/archive/` | Prevents confusion with `generate_long_context_datasets.py` |
-| `src/test_*.py` (`4` unittest modules) | Move to `tests/` | Follows standard Python layout once `pyproject.toml` or `PYTHONPATH=src` is configured |
+| `src/test_*.py` (`5` unittest modules) | Move to `tests/` | Follows standard Python layout once `pyproject.toml` or `PYTHONPATH=src` is configured |
 | `src/*.py` (audit, prompt, inference, eval, analysis) | Group into `src/{data,tokenization,inference,evaluation,analysis}/` | Separates flat scripts by pipeline stage once cross-script imports are updated |
 | `src/validate_final_test_6300.py` | Replace local report links with relative paths | Enables committing validator safely after `final_test_6300` completion |

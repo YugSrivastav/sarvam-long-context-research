@@ -11,10 +11,10 @@ This repository contains an ongoing, single-researcher empirical study evaluatin
 | Prompt ablation (`ablation_v3`) | 270 runs (`A/B/C` x `4K/8K/16K`); Variant B selected | Completed | [results/analysis/ablation_v3/](./results/analysis/ablation_v3/) |
 | Reserved dev validation | 258 runs across 8 held-out dev passage groups (`Variant B`) | Completed | `results/inference/ablation_v3_validation/analysis/` (CSV summaries committed) |
 | `C-7` prompt build (`6,300`) | `G=30` evidence vs `210` common distractors across 10 languages | Completed (Frozen) | `data/generated/final_test_6300/` (gitignored) |
-| Final `C-7` CPU inference | Sequential single-runner execution (`concurrency = 1`) | Active / Running | `results/inference/final_test_6300/` (gitignored) |
-| Final completion & statistical scoring | Post-run validation, Extraction v3, EM/F1/compliance (`G=30`) | Planned (Locked) | [src/validate_final_test_6300_completion.py](./src/validate_final_test_6300_completion.py) |
+| Final `C-7` CPU inference | Sequential single-runner execution (`concurrency = 1`) | Active (`4,099 / 6,300` done as of `2026-12-11`) | `results/inference/final_test_6300/` (gitignored) |
+| Final completion & statistical scoring | Post-run validation, planned `analyze_final_test_6300.py`, Extraction v3, EM/F1/compliance (`G=30`) | Planned (Locked until `6,300` complete) | [src/validate_final_test_6300_completion.py](./src/validate_final_test_6300_completion.py) |
 
-## Non-Negotiable Protections During Active Inference
+## Required Protections During Active Inference
 
 Do not modify, move, rename, or delete any of the following while [run_final_test_6300.py](./src/run_final_test_6300.py) is executing:
 
@@ -23,7 +23,7 @@ Do not modify, move, rename, or delete any of the following while [run_final_tes
 - Frozen inference configs and outputs: `results/inference/frozen_inference_config_v2.json`, `results/inference/final_test_6300/`.
 - Raw held-out splits and completed results: `data/raw/xquad_in_test/`, `results/inference/pilot_900/`, `results/inference/ablation_v3/`, `results/inference/ablation_v3_validation/`.
 
-Strict operational and scientific integrity rules:
+Operational and scientific integrity rules:
 
 - Never launch a second inference runner or parallel `llama-completion.exe` process (`concurrency = 1`, peak host RAM reaches `3,407 MiB` steady plus `1,019 MiB` CPU repack during load on 16 GiB RAM).
 - Never run `git clean`, `git reset --hard`, or automated file reorganizers while artifacts and logs are active.
@@ -54,6 +54,7 @@ Full architectural flow and per-file inventory are documented in [docs/ARCHITECT
 Run read-only unit tests using the existing Python 3.12 virtual environment `.venv`:
 
 ```bash
+.venv/bin/python src/test_scoring_metrics.py
 .venv/bin/python src/test_answer_extraction_v2.py
 .venv/bin/python src/test_answer_extraction_v3_multilingual.py
 .venv/bin/python src/test_language_compliance_v2.py
