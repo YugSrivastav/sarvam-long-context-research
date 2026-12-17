@@ -1,0 +1,11 @@
+{
+  "generated_utc": "2026-12-17T12:38:35.377380+00:00",
+  "total_runs_scored": 6300,
+  "clusters": 30,
+  "bootstrap_replicates": 10000,
+  "bootstrap_seed": 20261125,
+  "hashes_source": "data/generated/final_test_6300/final_test_hashes.json",
+  "extraction_module": "src/answer_extraction_v3_multilingual.py",
+  "compliance_module": "src/language_compliance_v3_10lang.py",
+  "scoring_module": "src/scoring_metrics.py"
+}

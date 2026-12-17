@@ -2,9 +2,16 @@
 
 All notable research and software milestones in this repository are recorded chronologically using verified artifact dates.
 
-## Unreleased (Active Campaign)
+## 2026-12-17
 
-- Checkpointed `4,099 / 6,300` (`65.06%`, `0` errors) held-out `C-7` runs as of `2026-12-11` (`~121.3` hours remaining at current CPU throughput).
+- Completed all `6,300` sequential CPU runs for the ten-language held-out `C-7` evaluation (`348.75 h` total wall time, `0` quarantined lines) and verified hashes via [validate_final_test_6300_completion.py](./src/validate_final_test_6300_completion.py).
+- Added [analyze_final_test_6300.py](./src/analyze_final_test_6300.py) and generated final summary tables, paired contrasts, and `G = 30` clustered bootstrap intervals under `results/analysis/final_test_6300/`.
+- Completed an independent reproducibility and statistical audit passing `27 / 27` checks, with exact per-run recomputation (`0.0` max EM/F1 difference) and validated passage-group bootstrap intervals ([independent_audit_report.md](./results/analysis/final_test_6300/independent_audit_report.md)).
+- Updated [README.md](./README.md) and [ROADMAP.md](./ROADMAP.md) with verified `C-7` results and post-evaluation stages.
+
+## 2026-12-11
+
+- Checkpointed `4,099 / 6,300` (`65.06%`, `0` errors) held-out `C-7` runs (`~121.3` hours remaining at current CPU throughput).
 - Added unit tests for normalized EM/F1 ([test_scoring_metrics.py](./src/test_scoring_metrics.py)) and a read-only runtime progress reporter ([check_final_test_progress.py](./src/check_final_test_progress.py)).
 - Updated project roadmap, limitations, and technical docs with remaining post-inference steps and plain prose style cleanup.
 - Launched sequential single-runner inference for the 6,300-run ten-language `C-7` evaluation (`4096_native`, `8192_native`, `8192_yarn_scale2`, `12288_native`, `12288_yarn_scale2`, `16384_native`, `16384_yarn_scale2`) in [run_final_test_6300.py](./src/run_final_test_6300.py).

@@ -23,8 +23,9 @@ Verified source modules and supporting artifacts in this repository:
 - [src/build_final_test_6300.py](./src/build_final_test_6300.py): Generates the 6,300-run `C-7` held-out prompt dataset (`3,600` unique contexts verified via `llama-tokenize`, `2,700` paired `Native/YaRN` parity hashes).
 - [src/run_sarvam_inference.py](./src/run_sarvam_inference.py): Frozen greedy CPU inference runner (`seed=20261125`, `n_predict=64`) and `llama.cpp` `stderr` RoPE/KV verifier.
 - [src/run_final_test_6300.py](./src/run_final_test_6300.py): Sequential single-runner byte-offset executor for the 6,300-run `C-7` evaluation (`fcntl` and `tasklist` locks).
-- [src/check_final_test_progress.py](./src/check_final_test_progress.py): Read-only runtime telemetry and remaining-time reporter for `runs_manifest.csv` (`4,099 / 6,300` runs done as of `2026-12-11`).
+- [src/check_final_test_progress.py](./src/check_final_test_progress.py): Read-only runtime telemetry reporter for `runs_manifest.csv`.
 - [src/validate_final_test_6300_completion.py](./src/validate_final_test_6300_completion.py): Post-inference non-scoring verifier checking unique IDs, hash parity, RoPE scales, and quarantine records.
+- [src/analyze_final_test_6300.py](./src/analyze_final_test_6300.py): Final `C-7` extraction (`v3`), EM/F1 scoring, 10-language compliance, and passage-group clustered bootstrap pipeline (`G = 30`).
 - [src/answer_extraction_v3_multilingual.py](./src/answer_extraction_v3_multilingual.py): Deterministic Protocol v3 span extractor across all 10 Indic scripts and English (`v1` and `v2` frozen separately).
 - [src/scoring_metrics.py](./src/scoring_metrics.py): Unicode `NFC` + casefold + `P*` punctuation normalization, Exact Match, and whitespace-token F1.
 - [src/language_compliance_v3_10lang.py](./src/language_compliance_v3_10lang.py): Passage-allowlist script compliance scorer separating shared Devanagari uncertainty (`hi` vs `mr`) from script errors.
@@ -82,22 +83,82 @@ Do not run [src/test_alignment_audit.py](./src/test_alignment_audit.py) as a uni
 
 ## Research Status
 
-This is ongoing independent research maintained by one researcher:
+This is independent research maintained by one researcher:
 
-- The 900-run RoPE pilot (`Pilot-900`, `bn/hi/ta`) is complete ([per_condition_metrics.csv](./results/analysis/pilot_900/per_condition_metrics.csv)).
-- The 270-run prompt ablation (`ablation_v3`, Variants `A/B/C`) is complete, selecting localized `Variant B` ([per_variant_summary.csv](./results/analysis/ablation_v3/per_variant_summary.csv)).
-- The 258-run reserved 8-group development validation (`Variant B`) is complete ([validation_summary.csv](./results/inference/ablation_v3_validation/analysis/validation_summary.csv)).
-- The final ten-language, 6,300-run held-out `C-7` evaluation is running sequentially (`concurrency = 1`) via [src/run_final_test_6300.py](./src/run_final_test_6300.py): `4,099 / 6,300` runs (`65.06%`, `0` errors) checkpointed as of `2026-12-11`, with ~`121.3` hours (`5.05` days) estimated remaining.
+- Development experiments (`Pilot-900`, `ablation_v3`, and the 258-run reserved 8-group validation) are complete and frozen ([docs/preliminary-findings.md](./docs/preliminary-findings.md)).
+- The final ten-language, 6,300-run held-out `C-7` evaluation is complete (`6,300 / 6,300` unique error-free runs, `0` quarantined lines, `348.75 h` total inference wall time).
+- Scoring, passage-group clustered bootstrap analysis, and an independent `27 / 27` check reproducibility audit are complete ([results/analysis/final_test_6300/independent_audit_report.md](./results/analysis/final_test_6300/independent_audit_report.md)).
 
-## What Needs to Be Done Next
+## Final Held-Out C-7 Results
 
-1. Finish the remaining `2,201` sequential runs on `C-7` under the frozen CPU configuration.
-2. Run [src/validate_final_test_6300_completion.py](./src/validate_final_test_6300_completion.py) to confirm `6,300` unique completions, `2,700` paired prompt/context hashes, and runtime RoPE settings (`Native` `freq_scale=1.0` vs `YaRN` `freq_scale=0.5`).
-3. Implement `src/analyze_final_test_6300.py` using frozen v3 extraction ([answer_extraction_v3_multilingual.py](./src/answer_extraction_v3_multilingual.py)), [scoring_metrics.py](./src/scoring_metrics.py), and 10-language compliance ([language_compliance_v3_10lang.py](./src/language_compliance_v3_10lang.py)) clustered by the `30` passage groups.
-4. Compute paired `Native` vs `YaRN` contrasts (`8K`, `12K`, `16K`), context-decay curves (`4K -> 16K`), evidence-position curves (`10%`, `50%`, `90%`), per-language breakdowns across all 10 scripts, and subgroup sensitivity tables (valid-only outputs and exact-substring answers).
-5. Clean up historical workspace layout (`tests/` separation and `validate_final_test_6300.py` path cleanup per [docs/file-index.md](./docs/file-index.md)) once `final_test_6300` closes out.
+### Experimental Design
 
-No held-out test scores or conclusions from the `6,300`-run experiment exist or are published before completion and post-run validation.
+The final held-out evaluation is distinct from the three-language development experiments (`Pilot-900`, `ablation_v3`, and reserved dev validation). It evaluates frozen `Variant B` instructions across `10` Indic languages (`bn`, `gu`, `hi`, `kn`, `ml`, `mr`, `or`, `pa`, `ta`, `te`), `30` stratified XQuAD-IN test evidence passage groups (`G = 30`), `3` evidence positions (`10%`, `50%`, `90%`), and `7` inference conditions (`4K Native`, `8K Native`, `8K YaRN scale 2`, `12K Native`, `12K YaRN scale 2`, `16K Native`, `16K YaRN scale 2`) for `6,300` total runs (`900` per condition). Confidence intervals and paired contrasts use a `10,000`-replicate passage-group clustered bootstrap (`G = 30`, `seed = 20261125`) via [src/analyze_final_test_6300.py](./src/analyze_final_test_6300.py).
+
+### Primary Results
+
+| Condition (`n = 900` each) | EM `[95% CI]` | F1 `[95% CI]` | Language Compliance `[95% CI]` |
+| :--- | :---: | :---: | :---: |
+| `4K Native` | `0.2367` `[0.1578, 0.3244]` | `0.3480` `[0.2779, 0.4282]` | `97.89%` `[96.67%, 98.89%]` |
+| `8K Native` | `0.1556` `[0.1022, 0.2178]` | `0.2409` `[0.1886, 0.2992]` | `93.56%` `[89.89%, 96.78%]` |
+| `8K YaRN scale 2` | `0.1178` `[0.0689, 0.1778]` | `0.1923` `[0.1389, 0.2537]` | `94.56%` `[92.11%, 96.67%]` |
+| `12K Native` | `0.0000` `[0.0000, 0.0000]` | `0.0009` `[0.0002, 0.0018]` | `41.00%` `[37.44%, 44.56%]` |
+| `12K YaRN scale 2` | `0.0056` `[0.0000, 0.0144]` | `0.0226` `[0.0097, 0.0390]` | `76.67%` `[71.67%, 81.44%]` |
+| `16K Native` | `0.0000` `[0.0000, 0.0000]` | `0.0017` `[0.0005, 0.0035]` | `8.56%` `[6.44%, 10.67%]` |
+| `16K YaRN scale 2` | `0.0000` `[0.0000, 0.0000]` | `0.0055` `[0.0021, 0.0096]` | `81.67%` `[76.22%, 86.56%]` |
+
+Key findings from the paired comparisons:
+
+1. **Native-range performance declines from `4K` to `8K`:** Paired `8K Native - 4K Native` drops by `ΔEM = -0.0811` and `ΔF1 = -0.1071` (`95% CI [-0.1569, -0.0617]`).
+2. **`YaRN scale 2` slightly degrades `8K` native-range accuracy:** Paired `8K YaRN - 8K Native` yields `ΔEM = -0.0378` and `ΔF1 = -0.0486` (`95% CI [-0.0735, -0.0237]`).
+3. **Unscaled Native RoPE beyond `8K` severely degrades:** At `12K` and `16K` Native, EM is `0.0000` (`F1 = 0.0009` and `0.0017`), raw `U+FFFD` corruption reaches `48.78%` and `42.22%`, and `16K Native` exhibits `52.67%` malformed outputs (`52.44%` repetitive loops).
+4. **`YaRN scale 2` substantially stabilizes output morphology at `12K` and `16K`:** Language compliance rises by `+35.67` percentage points at `12K` (`41.00% -> 76.67%`) and `+73.11` percentage points at `16K` (`8.56% -> 81.67%`), while raw `U+FFFD` drops to `2.67%-2.78%`.
+5. **Improved output stability does not restore reliable multi-document QA retrieval:** At `12K` and `16K`, `YaRN` retrieval remains near floor (`12K` `EM = 0.0056`, `F1 = 0.0226`; `16K` `EM = 0.0000`, `F1 = 0.0055`). These results do not support claims of reliable `16K` retrieval extension.
+
+### Evidence Position x Condition
+
+Pooled across all `7` conditions (`n = 2,100` per position):
+
+| Evidence Position | F1 `[95% CI]` | EM `[95% CI]` |
+| :--- | :---: | :---: |
+| `10%` | `0.0745` `[0.0498, 0.1036]` | `0.0414` `[0.0205, 0.0667]` |
+| `50%` | `0.1037` `[0.0786, 0.1321]` | `0.0662` `[0.0410, 0.0957]` |
+| `90%` | `0.1697` `[0.1368, 0.2052]` | `0.1133` `[0.0790, 0.1514]` |
+
+Condition-specific position results (`n = 300` per cell in [evidence_position_comparison.csv](./results/analysis/final_test_6300/evidence_position_comparison.csv)):
+
+| Condition | `10%` F1 | `50%` F1 | `90%` F1 |
+| :--- | :---: | :---: | :---: |
+| `4K Native` | `0.2392` | `0.3669` | `0.4381` |
+| `8K Native` | `0.1048` | `0.1968` | `0.4211` |
+| `8K YaRN scale 2` | `0.1256` | `0.1487` | `0.3025` |
+| `12K Native` | `0.0008` | `0.0011` | `0.0006` |
+| `12K YaRN scale 2` | `0.0442` | `0.0042` | `0.0194` |
+| `16K Native` | `0.0018` | `0.0017` | `0.0017` |
+| `16K YaRN scale 2` | `0.0053` | `0.0065` | `0.0046` |
+
+Recency strongly governs retrieval in conditions where QA remains functional (`4K Native`, `8K Native`, and `8K YaRN scale 2`). At `12K-16K` (`F1` `0.0006` to `0.0442`), extended-context retrieval collapse dominates and the position gradient is no longer the primary explanatory factor.
+
+### Cross-Language and Scoring Observations
+
+- Pooled language F1 (`n = 630` per language) ranges from `0.0832` in Marathi (`mr`) to `0.1387` in Hindi (`hi`) ([per_language_metrics.csv](./results/analysis/final_test_6300/per_language_metrics.csv)).
+- Shared-Devanagari uncertainty (`uncertain_shared_script`) is isolated strictly to Devanagari (`hi`: `202`, `mr`: `227`, `0` across the other `8` scripts), with `0` opposite-language Devanagari mismatches.
+- Exact-substring references (`n = 5,355`) score `F1 = 0.1186` and `EM = 0.0758`, whereas non-substring translated references (`n = 945`) score `F1 = 0.0765` and `EM = 0.0336` ([subgroup_sensitivity_summary.csv](./results/analysis/final_test_6300/subgroup_sensitivity_summary.csv)). Automated text-overlap metrics penalize valid paraphrased or inflected translations that do not match the translated reference surface form, though restricting to exact-substring items preserves all primary conclusions.
+
+### Statistical Reporting and Artifacts
+
+All confidence intervals and paired contrasts use passage-group clustered bootstrap resampling (`G = 30` clusters, `10,000` replicates, `seed = 20261125`). Paired contrasts preserve the exact `(evidence_group_id, question_id, language_code, requested_position_pct)` pairing and compute intervals directly from the bootstrap distribution of paired differences rather than comparing independent intervals.
+
+Detailed final artifacts under [results/analysis/final_test_6300/](./results/analysis/final_test_6300/):
+- [per_condition_metrics.csv](./results/analysis/final_test_6300/per_condition_metrics.csv)
+- [paired_comparisons_summary.csv](./results/analysis/final_test_6300/paired_comparisons_summary.csv)
+- [per_language_metrics.csv](./results/analysis/final_test_6300/per_language_metrics.csv)
+- [evidence_position_comparison.csv](./results/analysis/final_test_6300/evidence_position_comparison.csv)
+- [subgroup_sensitivity_summary.csv](./results/analysis/final_test_6300/subgroup_sensitivity_summary.csv)
+- [reproducibility_manifest.json](./results/analysis/final_test_6300/reproducibility_manifest.json)
+- [independent_audit_report.md](./results/analysis/final_test_6300/independent_audit_report.md)
+- [independent_audit_checks.csv](./results/analysis/final_test_6300/independent_audit_checks.csv)
+- [independent_recomputed_metrics.csv](./results/analysis/final_test_6300/independent_recomputed_metrics.csv)
 
 ## Preliminary Findings
 
