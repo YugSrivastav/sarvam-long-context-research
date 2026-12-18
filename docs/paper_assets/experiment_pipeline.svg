@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="290" viewBox="0 0 1060 290">
+  <title>C-7 Experimental Pipeline</title>
+  <style>
+    text { font-family: 'Segoe UI', Arial, sans-serif; fill: #1f2937; }
+    .title { font-size: 15px; font-weight: 700; }
+    .subtitle { font-size: 11px; fill: #4b5563; }
+    .axis { font-size: 11px; fill: #374151; }
+    .small { font-size: 10px; fill: #4b5563; }
+    .box-title { font-size: 12px; font-weight: 700; fill: #111827; }
+    .box-text { font-size: 10.5px; fill: #374151; }
+  </style>
+  <rect width="1060" height="290" fill="#ffffff"/>
+  <text x="530" y="28" text-anchor="middle" class="title">C-7 Constructed Multi-Passage QA Pipeline (6,300 Runs; 2,700 Matched Native-YaRN Pairs)</text>
+  <defs><marker id="arr" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4b5563"/></marker></defs>
+  <rect x="20" y="60" width="185" height="175" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="112.5" y="86" text-anchor="middle" class="box-title">1. XQuAD-IN Test Split</text>
+  <text x="112.5" y="116" text-anchor="middle" class="box-text">240 aligned passage groups</text>
+  <text x="112.5" y="140" text-anchor="middle" class="box-text">10 Indic languages</text>
+  <text x="112.5" y="164" text-anchor="middle" class="box-text">9 writing systems</text>
+  <text x="112.5" y="188" text-anchor="middle" class="box-text">(hi &amp; mr share Devanagari)</text>
+  <line x1="207" y1="147.5" x2="221" y2="147.5" stroke="#4b5563" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="225" y="60" width="195" height="175" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="322.5" y="86" text-anchor="middle" class="box-title">2. Partition &amp; Filter</text>
+  <text x="322.5" y="116" text-anchor="middle" class="box-text">30 evidence groups (G=30)</text>
+  <text x="322.5" y="140" text-anchor="middle" class="box-text">210 aligned distractor pool</text>
+  <text x="322.5" y="164" text-anchor="middle" class="box-text">Cross-lang union filter:</text>
+  <text x="322.5" y="188" text-anchor="middle" class="box-text">171-210 clean groups/target</text>
+  <line x1="422" y1="147.5" x2="436" y2="147.5" stroke="#4b5563" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="440" y="60" width="195" height="175" rx="8" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
+  <text x="537.5" y="86" text-anchor="middle" class="box-title">3. GGUF Prompt Build</text>
+  <text x="537.5" y="116" text-anchor="middle" class="box-text">4K, 8K, 12K, 16K seq_len</text>
+  <text x="537.5" y="140" text-anchor="middle" class="box-text">64-token gen reserve</text>
+  <text x="537.5" y="164" text-anchor="middle" class="box-text">Positions: 10%, 50%, 90%</text>
+  <text x="537.5" y="188" text-anchor="middle" class="box-text">Frozen Variant B wrappers</text>
+  <line x1="637" y1="147.5" x2="651" y2="147.5" stroke="#4b5563" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="655" y="60" width="195" height="175" rx="8" fill="#fdf2f8" stroke="#ec4899" stroke-width="1.5"/>
+  <text x="752.5" y="86" text-anchor="middle" class="box-title">4. CPU Inference (C-7)</text>
+  <text x="752.5" y="116" text-anchor="middle" class="box-text">Sarvam-1 2.53B Q4_K_M</text>
+  <text x="752.5" y="140" text-anchor="middle" class="box-text">7 conditions x 900 = 6,300</text>
+  <text x="752.5" y="164" text-anchor="middle" class="box-text">2,700 Native-YaRN pairs</text>
+  <text x="752.5" y="188" text-anchor="middle" class="box-text">Verify n_ctx &amp; freq_scale</text>
+  <line x1="852" y1="147.5" x2="866" y2="147.5" stroke="#4b5563" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="870" y="60" width="170" height="175" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="955.0" y="86" text-anchor="middle" class="box-title">5. Scoring &amp; Stats</text>
+  <text x="955.0" y="116" text-anchor="middle" class="box-text">Extraction v3 &amp; Compliance v3</text>
+  <text x="955.0" y="140" text-anchor="middle" class="box-text">EM, Token F1, U+FFFD</text>
+  <text x="955.0" y="164" text-anchor="middle" class="box-text">All 6,300 in denominator</text>
+  <text x="955.0" y="188" text-anchor="middle" class="box-text">G=30 bootstrap (10k reps)</text>
+  <text x="530" y="266" text-anchor="middle" class="subtitle">Paired prompt hashes (2,700 pairs) isolate positional scaling at 8K, 12K, and 16K; 4K Native provides the baseline anchor.</text>
+</svg>

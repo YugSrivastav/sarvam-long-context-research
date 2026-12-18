@@ -9,10 +9,13 @@
 - Completed sequential CPU inference for all `6,300` held-out `C-7` runs (`0` errors, `0` quarantined lines, `348.75 h` total inference time) and passed post-run completion validation via [validate_final_test_6300_completion.py](./src/validate_final_test_6300_completion.py).
 - Executed final scoring and passage-group clustered bootstrap analysis (`G = 30`, `10,000` replicates, `seed = 20261125`) in [analyze_final_test_6300.py](./src/analyze_final_test_6300.py).
 - Completed an independent reproducibility and statistical audit passing `27 / 27` checks ([independent_audit_report.md](./results/analysis/final_test_6300/independent_audit_report.md)).
+- Completed literature review across `31` unique sources ([related_work.md](./docs/related_work.md), [paper_comparison.csv](./docs/paper_comparison.csv), [references.bib](./docs/references.bib)) and research-gap assessment ([research_gap.md](./docs/research_gap.md)).
+- Drafted the complete working manuscript ([manuscript.md](./docs/manuscript.md)) with three data-driven vector figures ([docs/paper_assets/](./docs/paper_assets/)) and verified all numbers against C-7 CSVs ([manuscript_checks.md](./docs/manuscript_checks.md)).
+- Completed an internal three-perspective simulated academic review and applied targeted scientific revisions (note: this internal review is distinct from external academic peer review).
 
 ## Next Major Stages
 
-1. Literature review and comparison with existing Indic and long-context RoPE/YaRN research.
-2. Research paper preparation using verified `C-7` metrics and limitations.
-3. Final documentation and reproducibility review (including post-campaign `tests/` and `src/` cleanup listed in [docs/file-index.md](./docs/file-index.md)).
-4. Public research release.
+1. Human bilingual validation (spot-checking `exact_substring_false` predictions and `7` model-assisted `Variant B` prompt templates).
+2. Final research review.
+3. Venue selection and formatting.
+4. Final public release and academic submission preparation.

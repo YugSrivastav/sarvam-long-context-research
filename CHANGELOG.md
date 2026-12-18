@@ -2,6 +2,14 @@
 
 All notable research and software milestones in this repository are recorded chronologically using verified artifact dates.
 
+## 2026-12-18
+
+- Drafted and validated the first complete working manuscript ([docs/manuscript.md](./docs/manuscript.md); [docs/manuscript_checks.md](./docs/manuscript_checks.md))—a working draft that has not been externally peer-reviewed.
+- Added the `31`-source literature review ([docs/related_work.md](./docs/related_work.md)), structured comparison matrix ([docs/paper_comparison.csv](./docs/paper_comparison.csv)), research-gap analysis ([docs/research_gap.md](./docs/research_gap.md)), paper plan ([docs/paper_plan.md](./docs/paper_plan.md)), and verified BibTeX bibliography ([docs/references.bib](./docs/references.bib)).
+- Conducted an internal three-perspective simulated academic review (distinct from external peer review) and applied targeted scientific revisions: upfront study-scope qualifiers, `4K` anchor vs. `8K–16K` paired framing, Table 3 clustered-bootstrap 95% F1 intervals, Table 4 distractor-density and Devanagari attribution breakdowns, exploratory/small-cluster (`G = 5`) labels, and `12K/16K` floor-effect tie framing.
+- Generated and verified three data-driven vector figures (`experiment_pipeline.svg`, `qa_results_by_context.svg`, `evidence_position_results.svg`) via [create_paper_figures.py](./docs/paper_assets/create_paper_figures.py).
+- Updated [README.md](./README.md) and [ROADMAP.md](./ROADMAP.md) for public release of the manuscript and supporting research documentation.
+
 ## 2026-12-17
 
 - Completed all `6,300` sequential CPU runs for the ten-language held-out `C-7` evaluation (`348.75 h` total wall time, `0` quarantined lines) and verified hashes via [validate_final_test_6300_completion.py](./src/validate_final_test_6300_completion.py).

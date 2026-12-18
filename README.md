@@ -89,6 +89,24 @@ This is independent research maintained by one researcher:
 - The final ten-language, 6,300-run held-out `C-7` evaluation is complete (`6,300 / 6,300` unique error-free runs, `0` quarantined lines, `348.75 h` total inference wall time).
 - Scoring, passage-group clustered bootstrap analysis, and an independent `27 / 27` check reproducibility audit are complete ([results/analysis/final_test_6300/independent_audit_report.md](./results/analysis/final_test_6300/independent_audit_report.md)).
 
+## Research Paper
+
+**Working Title:** *Does Inference-Time YaRN Extend Usable Long-Context QA? A Ten-Language Indic Evaluation of Sarvam-1*
+
+> **Status:** Working research manuscript ([docs/manuscript.md](./docs/manuscript.md)). It has **not** been externally peer-reviewed, accepted, or published in an academic venue.
+
+- **Central finding:** Inference-time `YaRN scale = 2.0` substantially improves output morphology (reducing raw `U+FFFD` incidence) and raises target-language compliance at `12K–16K` tokens, but does **not** restore reliable multi-passage QA retrieval. Within the native `8K` window, accuracy decays from `4K` to `8K` and follows a monotonic recency gradient (`90% > 50% > 10%`).
+- **Study boundaries:** Evaluates one `2.53B`-parameter base model (`sarvamai/sarvam-1`), `Q4_K_M` quantization, CPU-only inference, zero-shot `64`-token completion, one inference-time YaRN schedule (`scale = 2.0` without weight updates), and ten Indic languages across nine writing systems.
+
+**Manuscript & Research Artifacts:**
+
+- Complete manuscript: [docs/manuscript.md](./docs/manuscript.md) ([validation checks](./docs/manuscript_checks.md))
+- Literature review & comparison: [docs/related_work.md](./docs/related_work.md) and [docs/paper_comparison.csv](./docs/paper_comparison.csv)
+- Research-gap analysis & paper plan: [docs/research_gap.md](./docs/research_gap.md) and [docs/paper_plan.md](./docs/paper_plan.md)
+- Bibliography (`31` verified sources): [docs/references.bib](./docs/references.bib)
+- Vector figures ([generator script](./docs/paper_assets/create_paper_figures.py)): [experiment_pipeline.svg](./docs/paper_assets/experiment_pipeline.svg), [qa_results_by_context.svg](./docs/paper_assets/qa_results_by_context.svg), [evidence_position_results.svg](./docs/paper_assets/evidence_position_results.svg)
+- Verified `C-7` summary metrics & audit: [results/analysis/final_test_6300/independent_audit_report.md](./results/analysis/final_test_6300/independent_audit_report.md)
+
 ## Final Held-Out C-7 Results
 
 ### Experimental Design
@@ -183,6 +201,13 @@ Development findings do not establish that inference-time YaRN restores usable m
 | [docs/file-index.md](./docs/file-index.md) | Script inventory, statuses, and post-campaign rename plan |
 | [docs/preliminary-findings.md](./docs/preliminary-findings.md) | Detailed `Pilot-900`, `ablation_v3`, and validation breakdown |
 | [docs/limitations.md](./docs/limitations.md) | Model, dataset, statistical power, and release constraints |
+| [docs/manuscript.md](./docs/manuscript.md) | Complete working research manuscript (not externally peer-reviewed) |
+| [docs/related_work.md](./docs/related_work.md) | Literature synthesis across `31` sources (`6` thematic areas) |
+| [docs/paper_comparison.csv](./docs/paper_comparison.csv) | Structured comparison matrix of reviewed literature |
+| [docs/research_gap.md](./docs/research_gap.md) | Closest prior studies, contribution bounds, and threats to validity |
+| [docs/references.bib](./docs/references.bib) | Verified BibTeX entries (`31` sources) |
+| [docs/paper_plan.md](./docs/paper_plan.md) | Section-by-section manuscript outline and artifact map |
+| [docs/manuscript_checks.md](./docs/manuscript_checks.md) | Word count, citation, terminology, and CSV verification log |
 
 ## Licensing and Attribution
 
